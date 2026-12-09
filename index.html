@@ -1,557 +1,61 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Real Connections | Meet People. Make Friends. Find Love.</title>
-<style>
-:root {
-  --purple:#54118f;
-  --dark:#301064;
-  --pink:#ec168b;
-  --lavender:#ead0ff;
-  --border:#fff;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  color:var(--dark);
-  background:
-    radial-gradient(ellipse at 50% 15%,#fff1ff 0%,transparent 45%),
-    linear-gradient(140deg,#d6a5fa,#ffc8e8,#bca1f4);
-}
-a {color:inherit;text-decoration:none}
-button {
-  border:2px solid white;
-  border-radius:25px;
-  padding:10px 18px;
-  color:white;
-  font-weight:bold;
-  background:linear-gradient(100deg,#fa65bd,#d9007d);
-  cursor:pointer;
-}
-header {
-  min-height:145px;
-  padding:15px 3%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  text-align:center;
-  background:linear-gradient(110deg,#d3a1f5,#ffe3f4,#cba1f5);
-  border-bottom:4px solid white;
-}
-.logo {
-  font-family:Georgia,serif;
-  font-style:italic;
-  font-size:clamp(34px,5vw,65px);
-  font-weight:bold;
-  color:#58128c;
-  text-shadow:2px 3px white,0 0 12px white;
-}
-.tagline {
-  font-size:clamp(14px,2vw,23px);
-  font-weight:bold;
-  margin-top:3px;
-}
-.hearts {font-size:65px;color:#ec168b}
-.layout {
-  max-width:1700px;
-  margin:auto;
-  padding:12px;
-  display:grid;
-  grid-template-columns:205px minmax(0,1fr) 220px;
-  gap:12px;
-}
-.panel {
-  background:linear-gradient(145deg,#fffaff,#eed8ff);
-  border:2px solid white;
-  border-radius:17px;
-  box-shadow:0 4px 13px #63229b55;
-  overflow:hidden;
-}
-.heading {
-  padding:11px;
-  font-size:19px;
-  font-weight:bold;
-  background:linear-gradient(100deg,#e8b8fa,#fff0fc,#d8b4ff);
-  border-bottom:1px solid white;
-}
-.left .panel,.right .panel {margin-bottom:12px}
-.nav a {
-  display:block;
-  padding:11px 12px;
-  font-size:16px;
-  font-weight:bold;
-  border-bottom:1px solid #fff9;
-}
-.nav a:hover,.quick a:hover {background:#ffd8ef}
-.nav .active {
-  color:white;
-  background:linear-gradient(100deg,#f00083,#a900a9);
-  border-radius:12px;
-}
-.nav .symbol {display:inline-block;width:34px;font-size:23px}
-.pill {
-  float:right;
-  color:white;
-  background:#ec168b;
-  padding:3px 7px;
-  border-radius:20px;
-  font-size:10px;
-}
-.side-items {padding:8px 13px}
-.side-items a {
-  display:block;
-  padding:7px 0;
-  font-weight:bold;
-}
-.promo {
-  text-align:center;
-  padding:15px;
-}
-.promo h2 {
-  font:italic bold 24px Georgia,serif;
-  color:#69118f;
-}
-.pink-button {
-  display:inline-block;
-  color:white;
-  font-weight:bold;
-  padding:10px 19px;
-  border:2px solid white;
-  border-radius:25px;
-  background:linear-gradient(100deg,#ff64c0,#dc007d);
-}
-/* Sunset banner */
-.hero {
-  height:230px;
-  margin-bottom:12px;
-  position:relative;
-  overflow:hidden;
-  border:3px solid white;
-  border-radius:17px;
-  background:
-    radial-gradient(circle at 51% 49%,#fff7c5 0 3%,#ffd6a2 4%,transparent 18%),
-    linear-gradient(180deg,#a98ae8 0%,#f8a9d1 30%,#ffbd9b 52%,#7561b4 75%,#3c367f 100%);
-}
-.hero:before {
-  content:"";
-  position:absolute;
-  bottom:0;
-  width:100%;
-  height:35%;
-  background:repeating-linear-gradient(175deg,transparent 0 8px,#ffe5fa99 9px 11px,transparent 12px 20px);
-}
-.hero-title {
-  position:absolute;
-  z-index:2;
-  right:4%;
-  top:12%;
-  width:55%;
-  text-align:center;
-}
-.hero-title h2 {
-  font:italic bold clamp(26px,3.5vw,44px) Georgia,serif;
-  margin:0;
-  color:#59118d;
-  text-shadow:2px 2px white;
-}
-.hero-title p {
-  font:italic bold clamp(19px,2.7vw,31px) Georgia,serif;
-  margin:5px 0 12px;
-  text-shadow:1px 2px white;
-}
-.beach-couple {
-  position:absolute;
-  bottom:0;
-  left:18%;
-  height:145px;
-  width:150px;
-}
-.person {
-  position:absolute;
-  bottom:0;
-  left:8px;
-  width:66px;
-  height:105px;
-  border-radius:35px 35px 5px 5px;
-  background:linear-gradient(90deg,#28234e,#7468a7);
-}
-.person:before {
-  content:"";
-  position:absolute;
-  width:40px;
-  height:43px;
-  left:13px;
-  top:-36px;
-  border-radius:50%;
-  background:#59352d;
-}
-.person.second {
-  left:72px;
-  height:95px;
-  background:linear-gradient(90deg,#49305d,#a35b83);
-}
-.hero-palm {
-  position:absolute;
-  bottom:12px;
-  left:5px;
-  font-size:55px;
-}
-.hero-heart {
-  position:absolute;
-  z-index:3;
-  bottom:8px;
-  left:3%;
-  font-size:40px;
-  color:#fa49c5;
-  text-shadow:0 0 12px white;
-}
-.hero-heart.right {left:auto;right:3%}
-/* Discover */
-.discover {padding:10px;margin-bottom:12px}
-.discover h2 {margin:0 0 10px;font-size:22px}
-.tiles {
-  display:grid;
-  grid-template-columns:repeat(6,minmax(0,1fr));
-  gap:7px;
-}
-.tile {
-  min-height:135px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:8px 3px;
-  background:linear-gradient(145deg,#fff,#e6caff);
-  border:2px solid white;
-  border-radius:15px;
-  box-shadow:0 3px 8px #6925a555;
-}
-.tile .emoji {font-size:39px}
-.tile strong {font-size:15px;margin:5px 0}
-.tile small {font-size:12px;line-height:1.4}
-/* Live and rooms */
-.features {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-bottom:12px;
-}
-.feature {padding:9px}
-.feature-title {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:5px;
-  margin-bottom:9px;
-}
-.feature-title h2 {font-size:17px;margin:0}
-.video {
-  height:250px;
-  border:2px solid white;
-  border-radius:14px;
-  display:grid;
-  place-items:center;
-  text-align:center;
-  color:white;
-  font-size:21px;
-  font-weight:bold;
-  background:
-    radial-gradient(ellipse at 50% 36%,#f3c4bb 0 13%,transparent 14%),
-    radial-gradient(ellipse at 50% 85%,#74406d 0 33%,transparent 34%),
-    linear-gradient(140deg,#bd79c2,#e9a4d0,#7157a8);
-}
-.video small {font-size:12px}
-.rooms {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:7px;
-}
-.room {
-  display:flex;
-  align-items:center;
-  gap:7px;
-  min-height:63px;
-  padding:8px;
-  background:linear-gradient(120deg,#fff,#ead5ff);
-  border:1px solid white;
-  border-radius:12px;
-}
-.room .emoji {font-size:25px}
-.room strong {font-size:12px;display:block}
-.room small {font-size:10px;display:block;margin-top:4px}
-/* Popular members */
-.members {padding:10px;margin-bottom:12px}
-.member-title {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:10px;
-}
-.member-title h2 {font-size:19px;margin:0}
-.member-grid {
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:7px;
-}
-.member {
-  border:2px solid white;
-  border-radius:13px;
-  overflow:hidden;
-  background:#f9eaff;
-}
-.photo {
-  height:115px;
-  display:grid;
-  place-items:center;
-  font-size:55px;
-  background:linear-gradient(140deg,#efc2d6,#b28bd5,#f5d2e5);
-}
-.member-info {padding:6px}
-.member-info strong {display:block;font-size:13px}
-.member-info small {display:block;margin-top:4px}
-.online {color:#149b50;font-size:11px}
-/* Right sidebar */
-.online-people {
-  display:flex;
-  justify-content:center;
-  gap:5px;
-  padding:13px 3px 5px;
-}
-.avatar {
-  width:42px;
-  height:42px;
-  display:grid;
-  place-items:center;
-  font-size:23px;
-  border:2px solid white;
-  border-radius:50%;
-  background:linear-gradient(135deg,#f8c5d7,#b18bd4);
-}
-.online-count {
-  text-align:center;
-  padding:8px 3px 13px;
-  font-size:12px;
-  font-weight:bold;
-}
-.quick a,.legal a {
-  display:block;
-  padding:9px 12px;
-  font-size:13px;
-  font-weight:bold;
-  border-bottom:1px solid #fff9;
-}
-.delete {color:red}
-footer {
-  text-align:center;
-  padding:26px 10px;
-  border-top:4px solid white;
-  background:linear-gradient(100deg,#d6a4f6,#ffe0f1,#cba0f3);
-}
-footer strong {
-  display:block;
-  font:italic bold clamp(23px,3vw,34px) Georgia,serif;
-  margin-bottom:10px;
-}
-footer small {font-weight:bold}
-@media(max-width:1050px) {
-  .layout {grid-template-columns:175px minmax(0,1fr)}
-  .right {grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .tiles {grid-template-columns:repeat(3,1fr)}
-}
-@media(max-width:700px) {
-  header {min-height:100px;padding:10px}
-  .hearts {font-size:35px}
-  .logo {font-size:29px}
-  .tagline {font-size:11px}
-  .layout {display:flex;flex-direction:column;padding:8px}
-  .left {display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .left .panel {margin-bottom:0}
-  .nav a {font-size:12px;padding:9px 6px}
-  .side-items {display:none}
-  .hero {height:205px}
-  .hero-title {right:1%;width:65%;top:15%}
-  .hero-title h2 {font-size:24px}
-  .hero-title p {font-size:18px}
-  .hero-palm {font-size:35px}
-  .beach-couple {left:0;transform:scale(.8);transform-origin:bottom left}
-  .tiles {grid-template-columns:repeat(3,1fr)}
-  .tile {min-height:105px}
-  .tile .emoji {font-size:30px}
-  .features {grid-template-columns:1fr}
-  .member-grid {grid-template-columns:repeat(3,1fr)}
-  .member:nth-child(n+4) {display:none}
-  .right {display:grid;grid-template-columns:1fr 1fr}
-  .right .legal {grid-column:1/-1}
-}
-</style>
-</head>
-<body>
+ba72f661
+Update index.html
 
-<header>
-  <div class="hearts">💜♡</div>
-  <div>
-    <div class="logo">Real Connections</div>
-    <div class="tagline">Meet people. Make friends. Find love. ❤️</div>
-  </div>
-  <div>🔔 💬 👤</div>
-</header>
+Ready
+43s
+Build
+main
+by marctami805-source
+12m ago, Dec 9, 2026, 20:09:21 UTC
+6f0bce86
+Update index.html
+Ready
+32s
+Build
+main
+by marctami805-source
+23m ago, Dec 9, 2026, 19:58:16 UTC
+2a77c87b
+Update index.html
+Ready
+41s
+Build
+main
+by marctami805-source
+32m ago, Dec 9, 2026, 19:49:16 UTC
+dc51266c
+Create index.html
+Ready
+45s
+Build
+main
+by marctami805-source
+1h ago, Dec 9, 2026, 19:20:57 UTC
 
-<div class="layout">
+Empty commit message
+Failed
+19s
+Build
+main
+by API token
+1d ago, Dec 8, 2026, 01:54:45 UTC
 
-<!-- LEFT COLUMN -->
-<aside class="left">
-  <section class="panel nav">
-    <a class="active" href="#home"><span class="symbol">⌂</span>Home</a>
-    <a href="#discover"><span class="symbol">📍</span>Near You</a>
-    <a href="#live"><span class="symbol">◉</span>Live</a>
-    <a href="#discover"><span class="symbol">💗</span>Match</a>
-    <a href="#chat"><span class="symbol">💬</span>Chat</a>
-    <a href="#members"><span class="symbol">💖</span>My Likes</a>
-    <a href="#live"><span class="symbol">📹</span>Go Live <span class="pill">LIVE</span></a>
-    <a href="#rooms"><span class="symbol">🎙️</span>Voice Rooms <span class="pill">NEW</span></a>
-  </section>
-
-  <section class="panel">
-    <div class="heading">Live Features 💗</div>
-    <div class="side-items">
-      <a href="#live">⭐ For You</a>
-      <a href="#live">🌟 Trending</a>
-      <a href="#live">📍 Nearby</a>
-      <a href="#live">⭐ Favorite</a>
-      <a href="#live">⚔️ VS</a>
-      <a href="#live">📅 Date</a>
-      <a href="#live">✨ New</a>
-      <a href="#live">🏆 Leaderboard</a>
-    </div>
-  </section>
-
-  <section class="panel promo">
-    <h2>♡ Find Your<br>Perfect Match ♡</h2>
-    <a class="pink-button" href="#join">Start Exploring ♥</a>
-  </section>
-</aside>
-
-<!-- CENTER COLUMN -->
-<main id="home">
-
-  <section class="hero">
-    <div class="hero-palm">🌴</div>
-    <div class="beach-couple">
-      <div class="person"></div>
-      <div class="person second"></div>
-    </div>
-    <div class="hero-title">
-      <h2>Real Connections</h2>
-      <p>Where Real People<br>Come Together ♥</p>
-      <a class="pink-button" href="#join">Join Now Free</a>
-    </div>
-    <div class="hero-heart">♡ ♥</div>
-    <div class="hero-heart right">♡ ♡</div>
-  </section>
-
-  <section class="panel discover" id="discover">
-    <h2>💗 Discover</h2>
-    <div class="tiles">
-      <a class="tile" href="#members"><span class="emoji">📍</span><strong>Near You</strong><small>Find people<br>nearby</small></a>
-      <a class="tile" href="#live"><span class="emoji">📡</span><strong>Live</strong><small>Watch live<br>streams</small></a>
-      <a class="tile" href="#members"><span class="emoji">💗</span><strong>Match</strong><small>Find your<br>match</small></a>
-      <a class="tile" href="#chat"><span class="emoji">💬</span><strong>Chat</strong><small>Start chatting</small></a>
-      <a class="tile" href="#members"><span class="emoji">🤝</span><strong>My Likes</strong><small>See who likes<br>you</small></a>
-      <a class="tile" href="#rooms"><span class="emoji">🎙️</span><strong>Voice Rooms</strong><small>Join voice<br>chat rooms</small></a>
-    </div>
-  </section>
-
-  <div class="features">
-    <section class="panel feature" id="live">
-      <div class="feature-title">
-        <h2>📹 Go Live – Video Streaming</h2>
-        <button>Go Live</button>
-      </div>
-      <div class="video">
-        <div>♡<br>Live Video Preview<br><small>Live streaming setup coming soon</small></div>
-      </div>
-    </section>
-
-    <section class="panel feature" id="rooms">
-      <div class="feature-title">
-        <h2>🎧 Voice Chat Rooms</h2>
-        <button>Create Room</button>
-      </div>
-      <div class="rooms">
-        <div class="room"><span class="emoji">💗</span><div><strong>Singles Lounge</strong><small>245 online*</small></div></div>
-        <div class="room"><span class="emoji">💋</span><div><strong>Dating Lounge</strong><small>210 online*</small></div></div>
-        <div class="room"><span class="emoji">👥</span><div><strong>Friendship Room</strong><small>98 online*</small></div></div>
-        <div class="room"><span class="emoji">🌎</span><div><strong>Around the World</strong><small>175 online*</small></div></div>
-        <div class="room"><span class="emoji">🌴</span><div><strong>California Room</strong><small>120 online*</small></div></div>
-        <div class="room"><span class="emoji">☕</span><div><strong>Late Night Chat</strong><small>93 online*</small></div></div>
-        <div class="room"><span class="emoji">🎵</span><div><strong>Music Lounge</strong><small>87 online*</small></div></div>
-        <div class="room"><span class="emoji">🎤</span><div><strong>Open Mic</strong><small>72 online*</small></div></div>
-      </div>
-    </section>
-  </div>
-
-  <section class="panel members" id="members">
-    <div class="member-title">
-      <h2>👥 Popular Members ❤️</h2>
-      <a class="pink-button" href="#join">See All ›</a>
-    </div>
-    <div class="member-grid">
-      <div class="member"><div class="photo">👩🏻</div><div class="member-info"><span class="online">● Sample profile</span><strong>Angelina 💕</strong><small>26 · Los Angeles</small></div></div>
-      <div class="member"><div class="photo">👩🏽</div><div class="member-info"><span class="online">● Sample profile</span><strong>Sammy 💕</strong><small>29 · San Diego</small></div></div>
-      <div class="member"><div class="photo">👩🏻</div><div class="member-info"><span class="online">● Sample profile</span><strong>Tiffany 💕</strong><small>32 · Phoenix</small></div></div>
-      <div class="member"><div class="photo">👩🏼</div><div class="member-info"><span class="online">● Sample profile</span><strong>Jessica 💕</strong><small>28 · Las Vegas</small></div></div>
-      <div class="member"><div class="photo">👩🏾</div><div class="member-info"><span class="online">● Sample profile</span><strong>Maria 💕</strong><small>25 · Miami</small></div></div>
-    </div>
-  </section>
-</main>
-
-<!-- RIGHT COLUMN -->
-<aside class="right">
-  <section class="panel">
-    <div class="heading">🟢 Online Now</div>
-    <div class="online-people">
-      <span class="avatar">👩🏻</span>
-      <span class="avatar">👨🏽</span>
-      <span class="avatar">👩🏼</span>
-      <span class="avatar">👨🏻</span>
-    </div>
-    <div class="online-count">Member activity will appear here</div>
-  </section>
-
-  <section class="panel quick">
-    <div class="heading">⚡ Quick Links</div>
-    <a href="#join">👤 My Account</a>
-    <a href="#discover">💎 Dating Filters</a>
-    <a href="#join">🔔 Notifications</a>
-    <a href="#safety">🔒 Privacy Settings</a>
-    <a href="#safety">⚙️ Incognito Mode</a>
-  </section>
-
-  <section class="panel legal" id="safety">
-    <div class="heading">🛡 Help & Legal</div>
-    <a href="#safety">❔ Questions or Problems?</a>
-    <a href="#safety">📜 Legal Notice</a>
-    <a href="#safety">❔ Help Center</a>
-    <a href="#safety">📄 Legal Information</a>
-    <a href="#safety">🔐 Privacy Policy</a>
-    <a href="#safety">📄 Terms and Conditions</a>
-    <a href="#safety">🛡 Compliance</a>
-    <a href="#safety">🛡 Safety Policy</a>
-    <a href="#safety">👥 Community Guidelines</a>
-    <a href="#safety">📄 Licenses</a>
-    <a class="delete" href="#safety">🗑 Delete Account</a>
-  </section>
-</aside>
-</div>
-
-<footer id="join">
-  <strong>♡ Made with love from MARC.LAY ♡</strong>
-  <small>Real Connections © 2026 &nbsp; | &nbsp; Safe · Friendly · Respectful Community</small>
-</footer>
-
-</body>
-</html>
+Empty commit message
+Failed
+12s
+Build
+main
+by API token
+1d ago, Dec 8, 2026, 01:53:47 UTC
+a77b1c84
+Manually deployed
+Ready
+Dashboard
+by laygomarc
+1d ago, Dec 8, 2026, 01:53:43 UTC
+7f2ff857
+Manually deployed
+Ready
+Dashboard
+by laygomarc
+1d ago
