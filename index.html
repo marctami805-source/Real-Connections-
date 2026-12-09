@@ -625,3 +625,159 @@ if(sessionStorage.getItem('rc_age_notice_seen')==='yes'){
 </script>
 </body>
 </html>
+<style>
+/* REAL CONNECTIONS — PROFESSIONAL FINISH */
+
+:root {
+  --rc-dark: #343A46;
+  --rc-muted: #667085;
+  --rc-red: #FF667D;
+  --rc-blue: #63A5FF;
+  --rc-bg: #F1F3F8;
+  --rc-white: #FFFFFF;
+  --rc-border: #E5E9F0;
+  --rc-shadow: 0 5px 22px rgba(35, 48, 70, .07);
+  --rc-shadow-hover: 0 10px 28px rgba(35, 48, 70, .13);
+}
+
+/* Overall appearance */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--rc-bg) !important;
+  color: var(--rc-dark) !important;
+  font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+  color: var(--rc-dark) !important;
+  letter-spacing: -.035em;
+  line-height: 1.25;
+  font-weight: 750 !important;
+}
+
+p {
+  color: var(--rc-muted);
+}
+
+/* Navigation */
+header, nav, aside {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Content cards */
+section, article, .card, .profile-card,
+.member-card, .post, .panel {
+  border: 1px solid var(--rc-border);
+  border-radius: 18px;
+  box-shadow: var(--rc-shadow);
+  transition: box-shadow .25s ease,
+              transform .25s ease;
+}
+
+.card:hover, .profile-card:hover,
+.member-card:hover, article:hover {
+  box-shadow: var(--rc-shadow-hover);
+}
+
+/* Buttons */
+button, .button, .btn {
+  font-family: inherit;
+  font-weight: 650;
+  letter-spacing: .01em;
+  border-radius: 12px;
+  transition: transform .2s ease,
+              box-shadow .2s ease,
+              filter .2s ease;
+  cursor: pointer;
+}
+
+button:hover, .button:hover, .btn:hover {
+  filter: brightness(1.04);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(60, 110, 190, .16);
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--rc-blue);
+  outline-offset: 3px;
+}
+
+/* Form fields */
+input, textarea, select {
+  font: inherit;
+  border: 1px solid #D9DFE9;
+  border-radius: 11px;
+  padding: 11px 14px;
+  transition: border-color .2s ease,
+              box-shadow .2s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--rc-blue);
+  box-shadow: 0 0 0 3px rgba(99, 165, 255, .18);
+}
+
+/* Links and accents */
+a {
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.heart, .like, .favorite {
+  color: var(--rc-red);
+}
+
+/* Images */
+img {
+  max-width: 100%;
+}
+
+.profile-card img, .member-card img {
+  object-fit: cover;
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--rc-border);
+  color: var(--rc-muted);
+}
+
+/* Selection */
+::selection {
+  background: #DCEAFF;
+  color: var(--rc-dark);
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+/* Mobile refinement */
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+
+  section, article, .card, .profile-card,
+  .member-card, .post, .panel {
+    border-radius: 14px;
+  }
+
+  button, .button, .btn {
+    min-height: 42px;
+  }
+}
+</style>
