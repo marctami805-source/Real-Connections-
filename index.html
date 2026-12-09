@@ -1,783 +1,412 @@
-<style><style>
-/* REAL CONNECTIONS — PROFESSIONAL FINISH */
-
-:root {
-  --rc-dark: #343A46;
-  --rc-muted: #667085;
-  --rc-red: #FF667D;
-  --rc-blue: #63A5FF;
-  --rc-bg: #F1F3F8;
-  --rc-white: #FFFFFF;
-  --rc-border: #E5E9F0;
-  --rc-shadow: 0 5px 22px rgba(35, 48, 70, .07);
-  --rc-shadow-hover: 0 10px 28px rgba(35, 48, 70, .13);
-}
-
-/* Overall appearance */
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--rc-bg) !important;
-  color: var(--rc-dark) !important;
-  font-family: Inter, "Segoe UI", Arial, sans-serif !important;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Headings */
-h1, h2, h3, h4 {
-  color: var(--rc-dark) !important;
-  letter-spacing: -.035em;
-  line-height: 1.25;
-  font-weight: 750 !important;
-}
-
-p {
-  color: var(--rc-muted);
-}
-
-/* Navigation */
-header, nav, aside {
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-/* Content cards */
-section, article, .card, .profile-card,
-.member-card, .post, .panel {
-  border: 1px solid var(--rc-border);
-  border-radius: 18px;
-  box-shadow: var(--rc-shadow);
-  transition: box-shadow .25s ease,
-              transform .25s ease;
-}
-
-.card:hover, .profile-card:hover,
-.member-card:hover, article:hover {
-  box-shadow: var(--rc-shadow-hover);
-}
-
-/* Buttons */
-button, .button, .btn {
-  font-family: inherit;
-  font-weight: 650;
-  letter-spacing: .01em;
-  border-radius: 12px;
-  transition: transform .2s ease,
-              box-shadow .2s ease,
-              filter .2s ease;
-  cursor: pointer;
-}
-
-button:hover, .button:hover, .btn:hover {
-  filter: brightness(1.04);
-  transform: translateY(-2px);
-  box-shadow: 0 5px 14px rgba(60, 110, 190, .16);
-}
-
-button:focus-visible, a:focus-visible {
-  outline: 3px solid var(--rc-blue);
-  outline-offset: 3px;
-}
-
-/* Form fields */
-input, textarea, select {
-  font: inherit;
-  border: 1px solid #D9DFE9;
-  border-radius: 11px;
-  padding: 11px 14px;
-  transition: border-color .2s ease,
-              box-shadow .2s ease;
-}
-
-input:focus, textarea:focus, select:focus {
-  outline: none;
-  border-color: var(--rc-blue);
-  box-shadow: 0 0 0 3px rgba(99, 165, 255, .18);
-}
-
-/* Links and accents */
-a {
-  text-decoration: none;
-  transition: color .2s ease;
-}
-
-.heart, .like, .favorite {
-  color: var(--rc-red);
-}
-
-/* Images */
-img {
-  max-width: 100%;
-}
-
-.profile-card img, .member-card img {
-  object-fit: cover;
-}
-
-/* Footer */
-footer {
-  border-top: 1px solid var(--rc-border);
-  color: var(--rc-muted);
-}
-
-/* Selection */
-::selection {
-  background: #DCEAFF;
-  color: var(--rc-dark);
-}
-
-/* Respect reduced-motion settings */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-    animation-duration: .01ms !important;
-  }
-}
-
-/* Mobile refinement */
-@media (max-width: 768px) {
-  body {
-    font-size: 15px;
-  }
-
-  section, article, .card, .profile-card,
-  .member-card, .post, .panel {
-    border-radius: 14px;
-  }
-
-  button, .button, .btn {
-    min-height: 42px;
-  }
-}
-</style>
-/* REAL CONNECTIONS — LIGHT COLOR THEME */
-
-:root {
-  --rc-charcoal: #343A46;
-  --rc-red: #FF667D;
-  --rc-blue: #63A5FF;
-  --rc-white: #FFFFFF;
-  --rc-pale-blue: #E7EFFF;
-  --rc-blush: #FFE8ED;
-}
-
-html, body {
-  background: #F1F3F8 !important;
-  color: var(--rc-charcoal) !important;
-}
-
-header, nav, aside {
-  background: #FFFFFF !important;
-  color: var(--rc-charcoal) !important;
-}
-
-section, article, .card, .profile-card,
-.member-card, .post, .panel {
-  background: #FFFFFF !important;
-  color: var(--rc-charcoal) !important;
-  border: 1px solid #E1E5ED !important;
-  border-radius: 16px;
-}
-
-h1, h2, h3, h4 {
-  color: var(--rc-charcoal) !important;
-}
-
-button, .button, .btn {
-  background: var(--rc-blue) !important;
-  color: #FFFFFF !important;
-  border: none !important;
-  border-radius: 12px !important;
-}
-
-a {
-  color: #3986E8 !important;
-}
-
-.heart, .like, .favorite {
-  color: var(--rc-red) !important;
-}
-
-input, textarea {
-  background: #FFFFFF !important;
-  color: var(--rc-charcoal) !important;
-  border: 1px solid #D7DCE5 !important;
-  border-radius: 10px !important;
-}
-
-footer {
-  background: #E7EFFF !important;
-  color: var(--rc-charcoal) !important;
-}
-</style><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#8b35d7">
-<title>Real Connections — Meet people. Make friends. Find love.</title>
-<meta name="description" content="Real Connections — a friendly, adults-only community to meet people and make meaningful connections.">
+<meta name="theme-color" content="#F1F3F8">
+<title>Real Connections | Meet. Share. Connect.</title>
+<meta name="description" content="Real Connections — meet people, share moments, and build meaningful connections.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --purple:#4d168f;--deep:#26065f;--pink:#ff168d;--pink2:#ff63c2;
-  --lav:#f5dcff;--panel:rgba(255,244,255,.94);--ink:#19004f;
-  --line:rgba(104,35,172,.28);--shadow:0 7px 22px rgba(54,0,112,.24);
+:root {
+  --ink:#343A46;
+  --muted:#778196;
+  --blue:#63A5FF;
+  --blue-dark:#367FDF;
+  --red:#FF667D;
+  --pink:#FFE8ED;
+  --pale-blue:#E7EFFF;
+  --bg:#F1F3F8;
+  --white:#FFFFFF;
+  --line:#E5E9F0;
+  --shadow:0 8px 28px rgba(39,53,79,.08);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;color:var(--ink);font-family:Arial,Helvetica,sans-serif;
- background:linear-gradient(180deg,#9c55dc 0%,#f8b8ed 30%,#d8a2f5 68%,#7c3ab7 100%);
- min-height:100vh
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"DM Sans",Arial,sans-serif;
 }
-button,a{font:inherit}
-button{cursor:pointer}
-.site-bg{
- position:fixed;inset:0;z-index:-2;
- background:linear-gradient(180deg,rgba(52,0,100,.12),rgba(255,168,224,.22)),
- url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=85') center/cover;
- opacity:.28
+button,input {font:inherit}
+button {cursor:pointer}
+a {color:inherit;text-decoration:none}
+.topbar {
+  height:72px;
+  background:rgba(255,255,255,.94);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5%;
+  position:sticky;
+  top:0;
+  z-index:10;
+  backdrop-filter:blur(14px);
 }
-.topbar{
- min-height:145px;padding:12px 22px;display:flex;align-items:center;
- justify-content:space-between;gap:16px;
- background:linear-gradient(100deg,rgba(255,207,247,.94),rgba(186,116,245,.9),rgba(255,203,241,.94));
- border-bottom:3px solid rgba(255,255,255,.8);box-shadow:0 5px 18px #4a087755
+.brand {
+  font-family:"Playfair Display",serif;
+  font-size:27px;
+  font-weight:700;
+  color:var(--ink);
 }
-.brand{display:flex;align-items:center;gap:18px;min-width:0}
-.brand-mark{font-size:66px;line-height:1;filter:drop-shadow(0 3px 5px #ed1a9d)}
-.brand h1{
- font-family:"Brush Script MT","Segoe Script",cursive;
- font-size:clamp(38px,5vw,68px);line-height:.95;margin:0;color:#4a087e;
- text-shadow:2px 2px #fff,0 0 13px #ff8be4
+.brand span {color:var(--red)}
+.top-actions {display:flex;align-items:center;gap:12px}
+.pill {
+  border:0;
+  border-radius:12px;
+  padding:11px 18px;
+  font-weight:700;
 }
-.tagline{
- font-family:"Brush Script MT","Segoe Script",cursive;
- font-size:clamp(18px,2vw,27px);font-weight:bold;margin:8px 0 0;color:#4a087e
+.primary {background:var(--blue);color:white}
+.soft {background:var(--pale-blue);color:var(--blue-dark)}
+.layout {
+  max-width:1440px;
+  margin:26px auto;
+  padding:0 22px;
+  display:grid;
+  grid-template-columns:220px minmax(0,1fr) 260px;
+  gap:22px;
 }
-.top-actions{display:flex;align-items:center;gap:10px}
-.round-btn{
- border:1px solid #fff;background:#fff5ff;color:#4b138b;border-radius:50%;
- width:46px;height:46px;font-size:21px;box-shadow:var(--shadow);position:relative
+.sidebar,.rightbar {
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:20px;
+  box-shadow:var(--shadow);
+  height:max-content;
 }
-.count{position:absolute;right:-3px;top:-5px;background:#f0005d;color:white;border-radius:50%;font-size:12px;padding:3px 6px}
-.avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid white;box-shadow:var(--shadow)}
-.layout{
- max-width:1600px;margin:14px auto;padding:0 12px;
- display:grid;grid-template-columns:205px minmax(0,1fr) 215px;gap:12px
+.nav-title {
+  color:#A0A8B7;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.4px;
+  margin:8px 10px 13px;
 }
-.panel{background:var(--panel);border:2px solid rgba(255,255,255,.95);border-radius:17px;box-shadow:var(--shadow);overflow:hidden}
-.side-nav{padding:10px;background:linear-gradient(160deg,#8d42d5,#3c087d)}
-.nav-link{
- display:flex;align-items:center;gap:12px;padding:12px 10px;color:white;
- text-decoration:none;font-weight:bold;border-radius:13px;margin:2px 0;transition:.18s
+.nav-link {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  border-radius:12px;
+  margin:4px 0;
+  color:#657084;
+  font-weight:600;
+  font-size:14px;
 }
-.nav-link:hover,.nav-link.active{background:linear-gradient(100deg,#ff5ab7,#e90083);box-shadow:0 3px 12px #29005288}
-.nav-icon{font-size:24px;width:30px;text-align:center}
-.nav-sep{height:1px;background:#ffffff88;margin:9px 4px}
-.side-card{
- margin-top:12px;padding:12px;background:var(--panel);border-radius:16px;
- border:2px solid white;box-shadow:var(--shadow)
+.nav-link:hover,.nav-link.active {
+  background:var(--pale-blue);
+  color:var(--blue-dark);
 }
-.side-card h3{margin:0 0 10px;font-size:18px;color:#421080}
-.side-card a{display:block;padding:7px 2px;color:#25005d;text-decoration:none;font-weight:bold}
-.side-card a:hover{color:#e60082}
-.promo{
- background:linear-gradient(145deg,#ffb6e7,#a75ce5);text-align:center;
- font-family:"Brush Script MT","Segoe Script",cursive;font-size:24px;font-weight:bold;color:#4b087d
+.nav-icon {width:22px;text-align:center;font-size:17px}
+.sidebar-note {
+  margin-top:24px;
+  padding:16px;
+  background:var(--pink);
+  border-radius:15px;
+  font-size:13px;
+  color:#9D5364;
+  line-height:1.6;
 }
-.promo button,.primary{
- border:0;border-radius:30px;background:linear-gradient(100deg,#ff62b8,#ed007b);
- color:white;padding:12px 22px;font-weight:bold;box-shadow:0 4px 12px #9b006c55
+main {min-width:0}
+.hero {
+  min-height:275px;
+  border-radius:23px;
+  padding:34px;
+  display:flex;
+  align-items:center;
+  color:white;
+  overflow:hidden;
+  position:relative;
+  background:
+    linear-gradient(90deg,rgba(30,38,63,.78),rgba(30,38,63,.12)),
+    url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1500&q=85") center 52%/cover;
+  box-shadow:var(--shadow);
 }
-main{min-width:0}
-.hero{
- min-height:228px;position:relative;display:flex;align-items:center;
- justify-content:flex-end;padding:25px 5%;
- background:linear-gradient(90deg,rgba(29,0,65,.12),rgba(255,174,228,.15)),
- url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=85') center 48%/cover;
- border:2px solid white;border-radius:18px;box-shadow:var(--shadow);overflow:hidden
+.hero-content {max-width:440px;position:relative;z-index:1}
+.eyebrow {
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:800;
+  text-transform:uppercase;
+  color:#FFE3E9;
 }
-.hero:before{
- content:"";position:absolute;inset:0;
- background:linear-gradient(90deg,rgba(31,0,67,.05),rgba(255,211,246,.6) 55%,rgba(255,224,248,.4))
+.hero h1 {
+  font-family:"Playfair Display",serif;
+  font-size:clamp(32px,4vw,48px);
+  line-height:1.12;
+  margin:12px 0;
 }
-.hero-copy{position:relative;max-width:470px;text-align:center}
-.hero-copy h2{
- font-family:"Brush Script MT","Segoe Script",cursive;
- font-size:clamp(34px,4vw,54px);line-height:1;margin:0 0 8px;
- color:#4b087e;text-shadow:1px 2px white
+.hero p {color:#F3F5FB;line-height:1.7;max-width:390px}
+.hero .pill {margin-top:12px;background:var(--red);color:white}
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:28px 2px 14px;
 }
-.hero-copy p{
- font-family:"Brush Script MT","Segoe Script",cursive;
- font-size:clamp(23px,2.7vw,34px);font-weight:bold;margin:0 0 18px;color:#4b087e
+.section-head h2 {font-size:20px;margin:0}
+.section-head a {color:var(--blue-dark);font-size:13px;font-weight:700}
+.card-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
 }
-.section{
- margin-top:12px;padding:11px;background:var(--panel);
- border:2px solid white;border-radius:17px;box-shadow:var(--shadow)
+.member {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:17px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s;
 }
-.section-title{font-size:21px;font-weight:800;margin:0 0 10px;color:#21005f;display:flex;align-items:center;gap:8px}
-.discover-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.discover-card{
- min-height:128px;border:1px solid #c89bea;border-radius:15px;
- background:linear-gradient(160deg,#fff,#efcfff);padding:10px 5px;
- text-align:center;color:#30006f;box-shadow:0 3px 8px #5c199a22
+.member:hover {transform:translateY(-3px);box-shadow:0 12px 30px rgba(39,53,79,.13)}
+.member-photo {
+  height:150px;
+  background:#DDE7F5 center/cover;
+  position:relative;
 }
-.discover-card .big{display:block;font-size:36px;margin-bottom:5px}
-.discover-card strong{display:block;font-size:15px}
-.discover-card small{display:block;margin-top:5px;font-size:12px;line-height:1.25}
-.media-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:10px;margin-top:12px}
-.media-panel{
- background:var(--panel);border:2px solid white;border-radius:17px;
- box-shadow:var(--shadow);padding:10px;min-width:0
+.online {
+  position:absolute;
+  bottom:10px;
+  left:10px;
+  background:white;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700;
+  color:#3C966D;
 }
-.media-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:bold;font-size:18px;margin-bottom:9px}
-.live-photo{height:220px;border-radius:13px;position:relative;overflow:hidden;background:#7b39b5}
-.live-photo img{width:100%;height:100%;object-fit:cover}
-.live-label{position:absolute;top:10px;left:10px;background:#f0005d;color:white;padding:5px 10px;border-radius:20px;font-weight:bold}
-.live-caption{position:absolute;bottom:0;left:0;right:0;padding:25px 12px 12px;color:white;font-weight:bold;background:linear-gradient(transparent,#16002dcc)}
-.room-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.room{
- border:1px solid #d1a3ee;background:linear-gradient(130deg,#fff,#f0d5ff);
- padding:12px 9px;border-radius:13px;color:#30006f;font-weight:bold;
- text-align:left;min-height:62px
+.member-info {padding:14px}
+.member-info h3 {font-size:15px;margin:0 0 4px}
+.member-info p {font-size:12px;color:var(--muted);margin:0 0 12px}
+.member-actions {display:flex;gap:7px}
+.member-actions button {flex:1;padding:9px 5px;font-size:12px}
+.video-card {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:center;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:19px;
+  padding:17px;
+  box-shadow:var(--shadow);
 }
-.room span{display:block;font-size:12px;font-weight:normal;margin-top:4px}
-.member-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.member{border:1px solid #d3a3ed;background:linear-gradient(#fff,#f3d8ff);border-radius:13px;overflow:hidden}
-.member img{width:100%;height:112px;object-fit:cover;display:block}
-.member-info{padding:7px;font-size:13px;font-weight:bold}
-.member-info small{display:block;font-weight:normal;margin-top:4px}
-.online-dot{display:inline-block;width:8px;height:8px;background:#16c66b;border-radius:50%;margin-right:4px}
-.online-people{display:flex;gap:5px;justify-content:center;padding:6px 0}
-.online-people img{width:43px;height:43px;object-fit:cover;border-radius:50%;border:2px solid white}
-.right-card{
- padding:12px;margin-bottom:12px;background:var(--panel);
- border:2px solid white;border-radius:17px;box-shadow:var(--shadow)
+.video-image {
+  min-height:165px;
+  border-radius:13px;
+  background:url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80") center/cover;
 }
-.right-card h3{font-size:18px;margin:0 0 8px;color:#23005e}
-.online-count{text-align:center;font-weight:bold;margin:5px 0 0}
-.quick a,.legal a{display:flex;align-items:center;gap:9px;padding:7px 2px;text-decoration:none;color:#24005d;font-weight:bold;font-size:14px}
-.quick a:hover,.legal a:hover{text-decoration:underline;color:#e40083}
-.toggle-row{display:flex;align-items:center;justify-content:space-between;font-weight:bold;font-size:14px;padding:7px 0}
-.switch{width:42px;height:23px;border:0;border-radius:20px;background:#aaa;padding:3px}
-.switch:after{content:"";display:block;width:17px;height:17px;background:white;border-radius:50%;transition:.2s}
-.switch.on{background:#8a24d2}
-.switch.on:after{transform:translateX(19px)}
-footer{
- text-align:center;padding:24px 12px 30px;margin-top:15px;color:#3c0873;
- background:linear-gradient(180deg,rgba(255,196,242,.45),rgba(255,224,248,.92));
- border-top:2px solid white
+.video-copy h3 {margin:0 0 8px}
+.video-copy p {font-size:13px;line-height:1.6}
+.video-copy button {margin-top:8px}
+.rooms {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
 }
-.signature{font-family:"Brush Script MT","Segoe Script",cursive;font-size:clamp(25px,3vw,36px);font-style:italic;margin:0 0 12px}
-footer small{font-weight:bold}
-.toast{
- position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
- background:#31006b;color:white;padding:12px 18px;border-radius:25px;
- box-shadow:var(--shadow);display:none;z-index:10
+.room {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:17px 12px;
+  text-align:center;
+  box-shadow:var(--shadow);
 }
-.age-overlay{
- position:fixed;inset:0;background:rgba(24,0,51,.88);z-index:20;
- display:flex;align-items:center;justify-content:center;padding:18px
+.room .emoji {font-size:25px}
+.room h3 {font-size:13px;margin:8px 0 3px}
+.room p {font-size:11px;margin:0}
+.rightbar h3 {font-size:16px;margin:2px 0 15px}
+.online-person {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid #F0F2F6;
 }
-.age-box{
- max-width:440px;width:100%;background:linear-gradient(145deg,#fff0ff,#e4c1ff);
- border:3px solid white;border-radius:22px;padding:26px;text-align:center;box-shadow:0 12px 50px #0008
+.avatar {
+  width:39px;height:39px;border-radius:50%;
+  background:#E7EFFF center/cover;
+  flex:none;
 }
-.age-box h2{font-family:"Brush Script MT","Segoe Script",cursive;font-size:42px;color:#4a087e;margin:0 0 8px}
-.age-box p{line-height:1.5}
-.age-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.age-actions button{border:0;border-radius:24px;padding:12px 18px;font-weight:bold}
-.age-yes{background:#e90083;color:white}
-.age-no{background:#ddd;color:#333}
-@media(max-width:1050px){
- .layout{grid-template-columns:180px minmax(0,1fr)}
- .right-column{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
- .right-card{margin:0}
- .discover-grid{grid-template-columns:repeat(3,1fr)}
+.person-name {font-size:13px;font-weight:700}
+.person-status {font-size:11px;color:#3C966D}
+.right-box {
+  background:var(--pale-blue);
+  border-radius:15px;
+  padding:15px;
+  margin-top:20px;
 }
-@media(max-width:700px){
- .topbar{min-height:105px;padding:10px}
- .brand-mark{font-size:45px}
- .top-actions .round-btn{width:39px;height:39px}
- .top-actions .avatar{width:40px;height:40px}
- .layout{display:flex;flex-direction:column;padding:0 8px}
- .left-column{order:2}
- .right-column{order:3;display:grid;grid-template-columns:1fr 1fr}
- .side-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
- .nav-link{justify-content:center;flex-direction:column;gap:2px;padding:8px 2px;font-size:12px}
- .nav-icon{font-size:20px}
- .left-column .side-card{display:none}
- .hero{min-height:205px;padding:18px}
- .hero-copy{max-width:75%}
- .media-grid{grid-template-columns:1fr}
- .discover-grid{grid-template-columns:repeat(3,1fr)}
- .member-grid{grid-template-columns:repeat(3,1fr)}
- .member:nth-child(n+4){display:none}
- .member img{height:125px}
- .right-column .right-card:last-child{grid-column:1/-1}
+.right-box h4 {margin:0 0 6px;font-size:14px}
+.right-box p {font-size:12px;line-height:1.6;margin:0;color:#63718A}
+footer {
+  text-align:center;
+  padding:28px 15px;
+  color:#8791A2;
+  font-size:12px;
 }
-@media(max-width:420px){
- .brand-mark{font-size:35px}
- .brand h1{font-size:34px}
- .tagline{font-size:16px}
- .top-actions{gap:5px}
- .top-actions .round-btn{width:34px;height:34px;font-size:17px}
- .hero-copy h2{font-size:31px}
- .hero-copy p{font-size:22px}
- .discover-card{min-height:112px}
- .discover-card .big{font-size:30px}
- .right-column{grid-template-columns:1fr}
- .right-column .right-card:last-child{grid-column:auto}
+.toast {
+  position:fixed;
+  bottom:22px;
+  left:50%;
+  transform:translate(-50%,20px);
+  background:#343A46;
+  color:white;
+  border-radius:12px;
+  padding:13px 18px;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+  z-index:20;
+  box-shadow:var(--shadow);
+  font-size:13px;
+}
+.toast.show {opacity:1;transform:translate(-50%,0)}
+@media(max-width:1050px) {
+  .layout {grid-template-columns:190px minmax(0,1fr)}
+  .rightbar {display:none}
+}
+@media(max-width:700px) {
+  .topbar {height:62px;padding:0 15px}
+  .brand {font-size:22px}
+  .top-actions .soft {display:none}
+  .layout {display:block;padding:0 13px;margin:15px auto}
+  .sidebar {display:none}
+  .hero {min-height:260px;padding:23px}
+  .card-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .member-photo {height:125px}
+  .video-card {grid-template-columns:1fr}
+  .video-image {min-height:155px}
+  .rooms {grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .room {padding:13px 5px}
+  .section-head {margin-top:23px}
+}
+@media(max-width:390px) {
+  .card-grid {grid-template-columns:1fr 1fr}
+  .member-photo {height:105px}
+  .hero h1 {font-size:30px}
 }
 </style>
 </head>
 <body>
-<div class="site-bg" aria-hidden="true"></div>
-
 <header class="topbar">
- <div class="brand">
-  <div class="brand-mark" aria-hidden="true">💞</div>
-  <div>
-   <h1>Real Connections</h1>
-   <p class="tagline">Meet people. Make friends. Find love. 💗</p>
+  <a class="brand" href="#">Real <span>Connections</span></a>
+  <div class="top-actions">
+    <button class="pill soft" onclick="notify('Welcome to Real Connections!')">Explore</button>
+    <button class="pill primary" onclick="notify('Sign-in will be connected to your secure account system.')">Log In</button>
   </div>
- </div>
- <div class="top-actions">
-  <button class="round-btn" aria-label="Notifications" onclick="notify('You are all caught up!')">♟<span class="count">3</span></button>
-  <button class="round-btn" aria-label="Messages" onclick="notify('Messages will appear here after you sign in.')">💬</button>
-  <img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Profile avatar">
- </div>
 </header>
 
 <div class="layout">
- <aside class="left-column">
-  <nav class="side-nav panel" aria-label="Main navigation">
-   <a class="nav-link active" href="#home"><span class="nav-icon">⌂</span>Home</a>
-   <a class="nav-link" href="#discover"><span class="nav-icon">📍</span>Near You</a>
-   <a class="nav-link" href="#live"><span class="nav-icon">📡</span>Live</a>
-   <a class="nav-link" href="#discover"><span class="nav-icon">💗</span>Match</a>
-   <a class="nav-link" href="#chat"><span class="nav-icon">💬</span>Chat</a>
-   <a class="nav-link" href="#members"><span class="nav-icon">💞</span>My Likes</a>
-   <div class="nav-sep"></div>
-   <a class="nav-link" href="#live"><span class="nav-icon">🎥</span>Go Live <b>LIVE</b></a>
-   <a class="nav-link" href="#rooms"><span class="nav-icon">🎙️</span>Voice Rooms <b>NEW</b></a>
-  </nav>
-  <section class="side-card">
-   <h3>⭐ Live Features 💗</h3>
-   <a href="#members">🌟 For You</a>
-   <a href="#members">💜 Trending</a>
-   <a href="#discover">📍 Nearby</a>
-   <a href="#members">⭐ Favorites</a>
-   <a href="#discover">📅 Date</a>
-   <a href="#members">🏆 Leaderboard</a>
-  </section>
-  <section class="side-card promo">
-   Find Your<br>Perfect Match 💕
-   <p><button onclick="notify('Create an account to start exploring.')">Start Exploring ♥</button></p>
-  </section>
- </aside>
-
- <main id="home">
-  <section class="hero">
-   <div class="hero-copy">
-    <h2>Real Connections</h2>
-    <p>Where Real People<br>Come Together 💜</p>
-    <button class="primary" onclick="notify('Account registration will be enabled after secure age verification is connected.')">Join Now Free</button>
-   </div>
-  </section>
-
-  <section class="section" id="discover">
-   <h2 class="section-title">💗 Discover</h2>
-   <div class="discover-grid">
-    <button class="discover-card" onclick="notify('Nearby discovery will be available after sign-in and location permission.')"><span class="big">📍</span><strong>Near You</strong><small>Find people nearby</small></button>
-    <button class="discover-card" onclick="notify('Live streams are coming soon.')"><span class="big">📡</span><strong>Live</strong><small>Watch live streams</small></button>
-    <button class="discover-card" onclick="notify('Matching will be available to verified adult members.')"><span class="big">💗</span><strong>Match</strong><small>Find your match</small></button>
-    <button class="discover-card" onclick="notify('Private chat will be available after sign-in.')"><span class="big">💬</span><strong>Chat</strong><small>Start chatting</small></button>
-    <button class="discover-card" onclick="notify('Your likes will appear here after sign-in.')"><span class="big">💞</span><strong>My Likes</strong><small>See who likes you</small></button>
-    <button class="discover-card" onclick="notify('Voice rooms are coming soon.')"><span class="big">🎙️</span><strong>Voice Rooms</strong><small>Join voice chat rooms</small></button>
-   </div>
-  </section>
-
-  <div class="media-grid">
-   <section class="media-panel" id="live">
-    <div class="media-head">
-     <span>🎥 Go Live — Video Streaming</span>
-     <button class="primary" onclick="notify('Live streaming is not enabled yet.')">Go Live</button>
+  <aside class="sidebar">
+    <div class="nav-title">MAIN MENU</div>
+    <a class="nav-link active" href="#"><span class="nav-icon">⌂</span> Home</a>
+    <a class="nav-link" href="#discover"><span class="nav-icon">◎</span> Discover</a>
+    <a class="nav-link" href="#members"><span class="nav-icon">♡</span> Members</a>
+    <a class="nav-link" href="#rooms"><span class="nav-icon">◉</span> Voice Rooms</a>
+    <a class="nav-link" href="#messages"><span class="nav-icon">✉</span> Messages</a>
+    <div class="nav-title" style="margin-top:27px">YOUR COMMUNITY</div>
+    <a class="nav-link" href="#video"><span class="nav-icon">▷</span> Community</a>
+    <a class="nav-link" href="#footer"><span class="nav-icon">⚙</span> Settings</a>
+    <div class="sidebar-note">
+      <strong>Real connections start here.</strong><br>
+      Share moments, meet people, and make meaningful connections.
     </div>
-    <div class="live-photo">
-     <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85" alt="Sample community creator portrait">
-     <span class="live-label">LIVE PREVIEW</span>
-     <div class="live-caption">Community video preview<br><small>Sample image — live streaming is not connected yet.</small></div>
-    </div>
-   </section>
-   <section class="media-panel" id="rooms">
-    <div class="media-head">
-     <span>🎧 Voice Chat Rooms</span>
-     <button class="primary" onclick="notify('Room creation is coming soon.')">Create Room</button>
-    </div>
-    <div class="room-grid">
-     <button class="room" onclick="notify('Singles Lounge is coming soon.')">💗 Singles Lounge<span>👥 Community room</span></button>
-     <button class="room" onclick="notify('Dating Lounge is coming soon.')">💋 Dating Lounge<span>👥 Community room</span></button>
-     <button class="room" onclick="notify('Friendship Room is coming soon.')">👥 Friendship Room<span>👥 Community room</span></button>
-     <button class="room" onclick="notify('Around the World is coming soon.')">🌎 Around the World<span>👥 Community room</span></button>
-     <button class="room" onclick="notify('California Room is coming soon.')">🌴 California Room<span>👥 Community room</span></button>
-     <button class="room" onclick="notify('Late Night Chat is coming soon.')">☕ Late Night Chat<span>👥 Community room</span></button>
-     <button class="room" onclick="notify('Music Lounge is coming soon.')">🎵 Music Lounge<span>👥 Community room</span></button>
-     <button class="room" onclick="notify('Open Mic is coming soon.')">🎙️ Open Mic<span>👥 Community room</span></button>
-    </div>
-   </section>
-  </div>
+  </aside>
 
-  <section class="section" id="members">
-   <h2 class="section-title">👥 Popular Members 💗 <span style="margin-left:auto;font-size:13px"><a href="#members">See All ›</a></span></h2>
-   <div class="member-grid">
-    <article class="member"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80" alt="Sample member portrait"><div class="member-info"><span class="online-dot"></span>Online<small>Sample profile · Adult members only</small></div></article>
-    <article class="member"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Sample member portrait"><div class="member-info"><span class="online-dot"></span>Online<small>Sample profile · Adult members only</small></div></article>
-    <article class="member"><img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=400&q=80" alt="Sample member portrait"><div class="member-info"><span class="online-dot"></span>Online<small>Sample profile · Adult members only</small></div></article>
-    <article class="member"><img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=400&q=80" alt="Sample member portrait"><div class="member-info"><span class="online-dot"></span>Online<small>Sample profile · Adult members only</small></div></article>
-    <article class="member"><img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=400&q=80" alt="Sample member portrait"><div class="member-info"><span class="online-dot"></span>Online<small>Sample profile · Adult members only</small></div></article>
-   </div>
-  </section>
- </main>
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">WELCOME TO REAL CONNECTIONS</div>
+        <h1>Make every connection matter.</h1>
+        <p>Meet new people, discover shared interests, and create moments worth remembering.</p>
+        <button class="pill" onclick="notify('Member discovery will be connected to your live database.')">Start Discovering</button>
+      </div>
+    </section>
 
- <aside class="right-column">
-  <section class="right-card">
-   <h3>🟢 Online Now</h3>
-   <div class="online-people">
-    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="">
-    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="">
-    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="">
-    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80" alt="">
-   </div>
-   <p class="online-count">Member activity preview</p>
-  </section>
-  <section class="right-card quick">
-   <h3>⚡ Quick Links</h3>
-   <a href="#account" onclick="notify('Account settings will be available after sign-in.')">👤 My Account</a>
-   <a href="#discover" onclick="notify('Dating filters are coming soon.')">💜 Dating Filters</a>
-   <a href="#home" onclick="notify('You are all caught up!')">🔔 Notifications</a>
-   <a href="#safety" onclick="notify('Privacy settings are coming soon.')">🔒 Privacy Settings</a>
-   <div class="toggle-row">Incognito Mode <button id="incognito" class="switch" aria-label="Toggle incognito mode" onclick="this.classList.toggle('on');notify('Preview setting changed. Sign-in is required to save it.')"></button></div>
-  </section>
-  <section class="right-card legal" id="safety">
-   <h3>🛡 Help &amp; Legal</h3>
-   <a href="#help" onclick="notify('Help center is being prepared.')">❔ Questions or Problems?</a>
-   <a href="#legal" onclick="notify('Legal notice page is being prepared.')">📄 Legal Notice</a>
-   <a href="#help" onclick="notify('Help center is being prepared.')">❓ Help Center</a>
-   <a href="#legal" onclick="notify('Privacy policy page is being prepared.')">🔐 Privacy Policy</a>
-   <a href="#legal" onclick="notify('Terms page is being prepared.')">📋 Terms and Conditions</a>
-   <a href="#safety" onclick="notify('Safety resources are being prepared.')">🛡 Safety Policy</a>
-   <a href="#safety" onclick="notify('Community guidelines are being prepared.')">🤝 Community Guidelines</a>
-   <a href="#legal" onclick="notify('Licenses page is being prepared.')">📑 Licenses</a>
-   <a href="#account" style="color:#d90037" onclick="notify('Account deletion will be available in account settings.')">🗑 Delete Account</a>
-  </section>
- </aside>
+    <section id="discover">
+      <div class="section-head">
+        <h2>Discover Members</h2>
+        <a href="#members">View all →</a>
+      </div>
+      <div class="card-grid" id="members">
+        <article class="member">
+          <div class="member-photo" style="background-image:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80')"><span class="online">● Online</span></div>
+          <div class="member-info"><h3>Alex</h3><p>Enjoys travel and music</p><div class="member-actions"><button class="pill soft" onclick="notify('Likes will be connected after account setup.')">♡ Like</button><button class="pill primary" onclick="notify('Messaging will be connected to secure private chat.')">Message</button></div></div>
+        </article>
+        <article class="member">
+          <div class="member-photo" style="background-image:url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80')"><span class="online">● Online</span></div>
+          <div class="member-info"><h3>Jordan</h3><p>Food, friends and adventure</p><div class="member-actions"><button class="pill soft" onclick="notify('Likes will be connected after account setup.')">♡ Like</button><button class="pill primary" onclick="notify('Messaging will be connected to secure private chat.')">Message</button></div></div>
+        </article>
+        <article class="member">
+          <div class="member-photo" style="background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80')"><span class="online">● Online</span></div>
+          <div class="member-info"><h3>Sam</h3><p>Art, movies and new places</p><div class="member-actions"><button class="pill soft" onclick="notify('Likes will be connected after account setup.')">♡ Like</button><button class="pill primary" onclick="notify('Messaging will be connected to secure private chat.')">Message</button></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="video">
+      <div class="section-head"><h2>Community Moments</h2><a href="#footer">Explore →</a></div>
+      <div class="video-card">
+        <div class="video-image"></div>
+        <div class="video-copy">
+          <h3>Share your world</h3>
+          <p>A place for community stories, photos, videos, and everyday moments.</p>
+          <button class="pill primary" onclick="notify('Community posting will be connected to your member accounts.')">Explore Community</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="rooms">
+      <div class="section-head"><h2>Voice Chat Rooms</h2><a href="#footer">View rooms →</a></div>
+      <div class="rooms">
+        <div class="room"><div class="emoji">🎵</div><h3>Music Lounge</h3><p>Community room</p></div>
+        <div class="room"><div class="emoji">☕</div><h3>Daily Talk</h3><p>Community room</p></div>
+        <div class="room"><div class="emoji">🌎</div><h3>World Chat</h3><p>Community room</p></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="rightbar" id="messages">
+    <h3>Community Preview</h3>
+    <div class="online-person">
+      <div class="avatar" style="background-image:url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100')"></div>
+      <div><div class="person-name">Taylor</div><div class="person-status">● Online preview</div></div>
+    </div>
+    <div class="online-person">
+      <div class="avatar" style="background-image:url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100')"></div>
+      <div><div class="person-name">Morgan</div><div class="person-status">● Online preview</div></div>
+    </div>
+    <div class="online-person">
+      <div class="avatar" style="background-image:url('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100')"></div>
+      <div><div class="person-name">Casey</div><div class="person-status">● Online preview</div></div>
+    </div>
+    <div class="right-box">
+      <h4>Welcome to the community</h4>
+      <p>This is a visual preview. Live member status and messaging will appear after the secure backend is connected.</p>
+    </div>
+  </aside>
 </div>
 
-<footer>
- <p class="signature">Made with love from MARC.LAY</p>
- <small>Real Connections © 2026 | Safe · Friendly · Respectful Community</small>
+<footer id="footer">
+  <div>Real Connections · Meet. Share. Connect.</div>
+  <div style="margin-top:7px">Made with love from MARC.LAY</div>
+  <div style="margin-top:8px">Community access is intended for adults 18 and older.</div>
 </footer>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<div class="age-overlay" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
- <div class="age-box">
-  <h2 id="ageTitle">Welcome to Real Connections</h2>
-  <p><strong>Adults only — 18+.</strong><br>
-  This community is intended exclusively for adults. You must be at least 18 years old to enter. Do not continue if you are under 18.</p>
-  <div class="age-actions">
-   <button class="age-yes" onclick="enterSite()">I am 18 or older</button>
-   <button class="age-no" onclick="leaveSite()">I am under 18</button>
-  </div>
-  <p style="font-size:12px;margin-bottom:0">
-   This entry screen is an initial age notice, not identity or age verification.
-   A trusted age-verification provider must be connected before public launch.
-  </p>
- </div>
-</div>
-
 <script>
-function notify(message){
- const box=document.getElementById('toast');
- box.textContent=message;
- box.style.display='block';
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>box.style.display='none',3000);
-}
-function enterSite(){
- // Session-only acknowledgment. This is not real age verification.
- sessionStorage.setItem('rc_age_notice_seen','yes');
- document.getElementById('ageGate').style.display='none';
-}
-function leaveSite(){
- document.getElementById('ageGate').innerHTML=
- '<div class="age-box"><h2>Thank you</h2><p>Real Connections is an adults-only community. Access is not available to anyone under 18.</p></div>';
-}
-if(sessionStorage.getItem('rc_age_notice_seen')==='yes'){
- document.getElementById('ageGate').style.display='none';
+let toastTimer;
+function notify(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
 }
 </script>
 </body>
 </html>
-<style>
-/* REAL CONNECTIONS — PROFESSIONAL FINISH */
-
-:root {
-  --rc-dark: #343A46;
-  --rc-muted: #667085;
-  --rc-red: #FF667D;
-  --rc-blue: #63A5FF;
-  --rc-bg: #F1F3F8;
-  --rc-white: #FFFFFF;
-  --rc-border: #E5E9F0;
-  --rc-shadow: 0 5px 22px rgba(35, 48, 70, .07);
-  --rc-shadow-hover: 0 10px 28px rgba(35, 48, 70, .13);
-}
-
-/* Overall appearance */
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--rc-bg) !important;
-  color: var(--rc-dark) !important;
-  font-family: Inter, "Segoe UI", Arial, sans-serif !important;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Headings */
-h1, h2, h3, h4 {
-  color: var(--rc-dark) !important;
-  letter-spacing: -.035em;
-  line-height: 1.25;
-  font-weight: 750 !important;
-}
-
-p {
-  color: var(--rc-muted);
-}
-
-/* Navigation */
-header, nav, aside {
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-/* Content cards */
-section, article, .card, .profile-card,
-.member-card, .post, .panel {
-  border: 1px solid var(--rc-border);
-  border-radius: 18px;
-  box-shadow: var(--rc-shadow);
-  transition: box-shadow .25s ease,
-              transform .25s ease;
-}
-
-.card:hover, .profile-card:hover,
-.member-card:hover, article:hover {
-  box-shadow: var(--rc-shadow-hover);
-}
-
-/* Buttons */
-button, .button, .btn {
-  font-family: inherit;
-  font-weight: 650;
-  letter-spacing: .01em;
-  border-radius: 12px;
-  transition: transform .2s ease,
-              box-shadow .2s ease,
-              filter .2s ease;
-  cursor: pointer;
-}
-
-button:hover, .button:hover, .btn:hover {
-  filter: brightness(1.04);
-  transform: translateY(-2px);
-  box-shadow: 0 5px 14px rgba(60, 110, 190, .16);
-}
-
-button:focus-visible, a:focus-visible {
-  outline: 3px solid var(--rc-blue);
-  outline-offset: 3px;
-}
-
-/* Form fields */
-input, textarea, select {
-  font: inherit;
-  border: 1px solid #D9DFE9;
-  border-radius: 11px;
-  padding: 11px 14px;
-  transition: border-color .2s ease,
-              box-shadow .2s ease;
-}
-
-input:focus, textarea:focus, select:focus {
-  outline: none;
-  border-color: var(--rc-blue);
-  box-shadow: 0 0 0 3px rgba(99, 165, 255, .18);
-}
-
-/* Links and accents */
-a {
-  text-decoration: none;
-  transition: color .2s ease;
-}
-
-.heart, .like, .favorite {
-  color: var(--rc-red);
-}
-
-/* Images */
-img {
-  max-width: 100%;
-}
-
-.profile-card img, .member-card img {
-  object-fit: cover;
-}
-
-/* Footer */
-footer {
-  border-top: 1px solid var(--rc-border);
-  color: var(--rc-muted);
-}
-
-/* Selection */
-::selection {
-  background: #DCEAFF;
-  color: var(--rc-dark);
-}
-
-/* Respect reduced-motion settings */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-    animation-duration: .01ms !important;
-  }
-}
-
-/* Mobile refinement */
-@media (max-width: 768px) {
-  body {
-    font-size: 15px;
-  }
-
-  section, article, .card, .profile-card,
-  .member-card, .post, .panel {
-    border-radius: 14px;
-  }
-
-  button, .button, .btn {
-    min-height: 42px;
-  }
-}
-</style>
