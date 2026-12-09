@@ -1,155 +1,522 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Real Connections | Meet People. Make Friends. Find Love.</title>
 <style>
+:root{
+--purple:#54128e;
+--deep:#35106f;
+--pink:#f00088;
+--lightpink:#ffe3f8;
+--lavender:#ead7ff;
+--white:#fffaff;
+--border:#ffffff;
+--shadow:0 4px 14px #67269b55;
+}
 *{box-sizing:border-box}
-body{margin:0;color:#30105f;font-family:Arial,sans-serif;background:linear-gradient(145deg,#f9d7f4,#d9c5ff,#ffc8e9);min-height:100vh}
-header{padding:18px 3%;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(100deg,#eeb9fa,#fff0fc,#e9c6ff);border-bottom:3px solid white;box-shadow:0 3px 15px #8739b866}
-.brand{text-align:center;font-size:clamp(25px,4vw,49px);font-weight:bold;font-style:italic;color:#5b1595;text-shadow:2px 2px 4px #fff}
-.brand small{display:block;font-size:17px;color:#6b238d}
-.heart{font-size:42px;color:#ed168c}
-button,.btn{border:0;border-radius:24px;padding:12px 20px;background:linear-gradient(120deg,#ff78cf,#e50079);color:white;font-weight:bold;cursor:pointer;text-decoration:none;box-shadow:0 3px 10px #a52a8b66}
-.layout{display:grid;grid-template-columns:195px minmax(0,1fr) 215px;gap:12px;padding:12px;max-width:1600px;margin:auto}
-.panel,.tile,.member{background:linear-gradient(145deg,#fff5ff,#e7d3ff);border:2px solid white;border-radius:17px;box-shadow:0 3px 12px #783bb666;padding:12px}
-.panel{margin-bottom:12px}
-h2{font-size:19px;margin:0 0 12px;color:#381078}
-.menu a{display:block;text-decoration:none;color:#36116d;padding:10px 5px;font-weight:bold;border-bottom:1px solid #d9b9f1}
-.menu a:hover,.tile:hover{background:#ffe0f5}
-.hero{height:225px;border:3px solid white;border-radius:18px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-around;text-align:center;padding:15px;background:linear-gradient(0deg,#f6a4d9aa,#f9c9ffaa),linear-gradient(110deg,#b77bdc,#ffb3a9,#ffdfac,#a879d5);box-shadow:0 4px 15px #783bb666}
-.hero h1{font-size:clamp(25px,4vw,43px);font-style:italic;margin:0;color:#56128c}
-.hero p{font-size:clamp(17px,2vw,27px);font-weight:bold;font-style:italic}
-.discover{margin-bottom:12px}
-.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
-.tile{text-align:center;min-height:125px;padding:12px 5px}
-.tile .emoji{font-size:36px;display:block}
-.tile strong{display:block;margin:6px 0}
-.tile small{font-size:12px}
-.media{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.livepreview{height:245px;border-radius:13px;background:linear-gradient(145deg,#c66ab5,#ffb7d6,#7142a8);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:23px;font-weight:bold;padding:15px}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+color:var(--deep);
+font-family:Arial,Helvetica,sans-serif;
+background:
+linear-gradient(180deg,#dca7fa 0%,#f8d5ef 35%,#c9a5f4 70%,#f7c5e8 100%);
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.page{max-width:1700px;margin:auto;overflow:hidden}
+.top{
+min-height:145px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:12px 3%;
+background:
+radial-gradient(ellipse at 50% 100%,#fff4ff99,transparent 65%),
+linear-gradient(110deg,#d8a5fa,#ffdbef,#c99af6);
+border-bottom:4px solid white;
+box-shadow:var(--shadow);
+}
+.logo-hearts{font-size:75px;line-height:1;color:#bd00a8;text-shadow:0 0 12px white}
+.logo{text-align:center;flex:1}
+.logo h1{
+margin:0;
+font-family:Georgia,serif;
+font-style:italic;
+font-size:clamp(34px,5vw,67px);
+color:#64118d;
+text-shadow:2px 3px 2px white,0 0 13px #fff;
+}
+.logo p{font-family:Georgia,serif;font-weight:bold;font-style:italic;font-size:clamp(14px,2vw,25px);margin:0;color:#451077}
+.top-actions{font-size:27px;white-space:nowrap}
+.top-actions a{margin:0 5px}
+.notice{background:#ec168b;color:white;border-radius:50%;font-size:12px;padding:3px 7px;vertical-align:top}
+.layout{
+display:grid;
+grid-template-columns:205px minmax(0,1fr) 220px;
+gap:12px;
+padding:12px;
+}
+.panel{
+background:linear-gradient(145deg,#fffaff,#f0d9ff 60%,#e5c9fa);
+border:2px solid white;
+border-radius:17px;
+box-shadow:var(--shadow);
+overflow:hidden;
+}
+.panel-heading{
+padding:10px 13px;
+font-size:19px;
+font-weight:800;
+background:linear-gradient(100deg,#e9bafa,#fff0fc,#d6b0ff);
+border-bottom:1px solid white;
+}
+.left .panel{margin-bottom:12px}
+.nav a{
+display:flex;
+align-items:center;
+gap:10px;
+padding:11px 12px;
+font-size:17px;
+font-weight:bold;
+border-bottom:1px solid #ffffff88;
+}
+.nav a:hover,.quick a:hover,.legal a:hover{background:#ffd8f2}
+.nav a.active{
+color:white;
+background:linear-gradient(100deg,#f00083,#a900ad);
+border-radius:12px;
+}
+.nav-icon{font-size:25px;width:35px;text-align:center}
+.nav-divider{height:3px;background:#fff;margin:5px 12px}
+.tag{
+margin-left:auto;
+background:#f00075;color:white;border-radius:18px;
+padding:3px 7px;font-size:10px;
+}
+.side-list{padding:7px 12px}
+.side-list a{
+display:block;padding:7px 2px;
+font-size:15px;font-weight:bold;
+}
+.side-list a:hover{color:#e00083}
+.promo{padding:15px;text-align:center}
+.promo strong{
+display:block;font:italic bold 25px Georgia,serif;
+color:#65128e;margin-bottom:12px
+}
+.pink-button{
+display:inline-block;
+background:linear-gradient(110deg,#ff5cbd,#e40079);
+color:white;
+font-weight:bold;
+border:2px solid white;
+border-radius:28px;
+padding:11px 20px;
+box-shadow:0 3px 9px #8c167855;
+text-align:center;
+}
+.pink-button:hover{filter:brightness(1.08)}
+/* Sunset hero */
+.hero{
+height:235px;
+position:relative;
+border:3px solid white;
+border-radius:17px;
+overflow:hidden;
+margin-bottom:12px;
+box-shadow:var(--shadow);
+background:
+linear-gradient(180deg,#e5a4e8 0%,#ffb9bd 32%,#ffb77f 53%,#6b65b3 72%,#302d76 100%);
+}
+.hero:before{
+content:"";
+position:absolute;
+inset:0;
+background:
+radial-gradient(ellipse at 51% 48%,#fff5b9 0 3%,#ffe3a1 4%,transparent 17%),
+linear-gradient(180deg,transparent 55%,#f5a7ba88 56%,transparent 72%);
+}
+.hero:after{
+content:"";
+position:absolute;
+left:0;right:0;bottom:0;height:38%;
+background:repeating-linear-gradient(176deg,transparent 0 8px,#ffe7d988 9px 11px,transparent 12px 20px);
+}
+.palm{
+position:absolute;left:0;bottom:25px;font-size:65px;
+filter:drop-shadow(2px 2px 3px #42265a);
+z-index:1
+}
+.palm.right{left:auto;right:0;transform:scaleX(-1)}
+.couple{
+position:absolute;left:18%;bottom:0;z-index:2;
+height:145px;width:160px;
+}
+.person{
+position:absolute;bottom:0;width:66px;height:103px;
+border-radius:40% 40% 5% 5%;
+background:linear-gradient(90deg,#202044,#5266a4);
+}
+.person:before{
+content:"";position:absolute;top:-37px;left:14px;
+width:39px;height:43px;border-radius:50%;
+background:#4b251f;
+}
+.person.two{left:65px;height:95px;background:linear-gradient(90deg,#342044,#9c477e)}
+.person.two:before{background:#4b251e;left:12px}
+.hero-copy{
+position:absolute;z-index:3;right:4%;top:8%;
+text-align:center;width:53%;
+}
+.hero-copy h2{
+font:italic bold clamp(25px,3.5vw,43px) Georgia,serif;
+margin:0 0 5px;color:#54108b;
+text-shadow:1px 2px white,0 0 8px white;
+}
+.hero-copy h3{
+font:italic bold clamp(20px,2.7vw,32px) Georgia,serif;
+margin:0 0 12px;color:#491078;
+text-shadow:1px 2px white;
+}
+.hero-hearts{position:absolute;bottom:7px;left:3%;font-size:40px;color:#ff55c7;text-shadow:0 0 12px white;z-index:4}
+.hero-hearts.right{left:auto;right:3%}
+/* Discover */
+.discover{margin-bottom:12px;padding:9px}
+.discover h2,.section-title{
+margin:0 0 9px;font-size:21px;color:#321078;
+}
+.discover-grid{
+display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px
+}
+.discover-card{
+min-height:135px;
+display:flex;flex-direction:column;
+align-items:center;justify-content:center;
+text-align:center;
+padding:8px 4px;
+background:linear-gradient(145deg,#fffaff,#e9d4ff);
+border:2px solid white;border-radius:15px;
+box-shadow:0 3px 8px #722ba555;
+}
+.discover-card:hover{transform:translateY(-2px)}
+.discover-card .symbol{font-size:42px;line-height:1.2}
+.discover-card strong{font-size:16px;margin:5px 0}
+.discover-card small{font-size:12px;line-height:1.3}
+/* Live and rooms */
+.features{
+display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px
+}
+.feature{padding:9px}
+.feature-header{
+display:flex;justify-content:space-between;align-items:center;
+gap:5px;margin-bottom:9px
+}
+.feature-header h2{font-size:17px;margin:0}
+.feature-header .pink-button{padding:8px 13px;font-size:12px}
+.video{
+height:250px;position:relative;overflow:hidden;
+border:2px solid white;border-radius:14px;
+background:
+radial-gradient(ellipse at 50% 35%,#f4c5b7 0 13%,transparent 14%),
+radial-gradient(ellipse at 50% 82%,#7b376e 0 32%,transparent 33%),
+linear-gradient(135deg,#b26ba8,#ed9bbd,#5b3b94);
+display:flex;align-items:flex-end;padding:12px;color:white;
+}
+.video:before{
+content:"LIVE VIDEO PREVIEW";
+position:absolute;inset:0;display:grid;place-items:center;
+font-size:16px;font-weight:bold;letter-spacing:2px;
+color:white;text-shadow:0 2px 7px #48105b;
+}
+.live-label{
+position:absolute;top:9px;left:9px;z-index:2;
+background:#f00075;color:white;padding:5px 10px;border-radius:20px;font-weight:bold
+}
+.chat-comments{position:relative;z-index:2;font-size:12px;line-height:1.8;text-shadow:0 2px 4px #111}
 .rooms{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.room{background:#fff0ff;border:1px solid #d5a8ed;border-radius:12px;padding:12px 5px;text-align:center;font-size:13px;font-weight:bold}
-.members{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.member{text-align:center;padding:8px;font-size:13px}
-.avatar{height:100px;border-radius:10px;background:linear-gradient(145deg,#d98fd2,#f8c5d9,#a88ae8);display:grid;place-items:center;font-size:38px}
-.member strong{display:block;margin-top:6px}
-.online{color:#129b50;font-size:12px}
-.right p{font-size:14px;margin:13px 0}
-footer{text-align:center;padding:28px 10px;background:linear-gradient(90deg,#e6b4f7,#fff0fc,#e6b4f7);border-top:3px solid white;font-weight:bold}
-footer .signature{font-size:27px;font-style:italic;color:#63208e;margin-bottom:15px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(3,1fr)}.media{grid-template-columns:1fr}.members{grid-template-columns:repeat(2,1fr)}.hero{height:auto;min-height:190px}.right{order:3}}
-@media(min-width:851px) and (max-width:1100px){.layout{grid-template-columns:155px minmax(0,1fr) 175px}.tiles{grid-template-columns:repeat(3,1fr)}}
+.room{
+min-height:62px;display:flex;align-items:center;gap:7px;
+padding:8px;background:linear-gradient(120deg,#fff,#edd9ff);
+border:1px solid white;border-radius:12px;
+box-shadow:0 2px 5px #74339b44;
+}
+.room .emoji{font-size:25px}
+.room strong{display:block;font-size:12px}
+.room small{display:block;font-size:10px;margin-top:3px;color:#61228d}
+/* Members */
+.members{padding:9px;margin-bottom:12px}
+.members-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.members-heading h2{font-size:19px;margin:0}
+.members-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.member{
+overflow:hidden;border:2px solid white;border-radius:13px;
+background:linear-gradient(145deg,#fff,#ead5ff);
+}
+.member-photo{
+height:115px;display:grid;place-items:center;
+font-size:55px;
+background:radial-gradient(circle at 50% 35%,#ffdfd0,#d68fc0 52%,#7864b9);
+}
+.member:nth-child(2) .member-photo{background:linear-gradient(135deg,#e8b18e,#bd78a6,#6f5ca7)}
+.member:nth-child(3) .member-photo{background:linear-gradient(135deg,#f6c8a8,#cf7c9b,#7259a7)}
+.member:nth-child(4) .member-photo{background:linear-gradient(135deg,#f8d1ba,#c17ba8,#5b83bb)}
+.member:nth-child(5) .member-photo{background:linear-gradient(135deg,#e9b68e,#c47c9d,#6861a4)}
+.member-info{padding:6px;color:#30105f}
+.member-info small{display:block;color:#14964d;font-size:10px}
+.member-info strong{display:block;font-size:13px;margin:4px 0}
+.member-info span{display:block;font-size:11px}
+/* Right column */
+.right .panel{margin-bottom:12px}
+.online-people{display:flex;justify-content:center;gap:5px;padding:13px 3px 5px}
+.online-people span{
+width:43px;height:43px;border:2px solid white;border-radius:50%;
+display:grid;place-items:center;font-size:24px;
+background:linear-gradient(135deg,#f8c5d7,#a987d4);
+}
+.online-count{text-align:center;font-size:12px;padding:5px 3px 12px;font-weight:bold}
+.quick a,.legal a{
+display:block;padding:9px 12px;
+font-size:14px;font-weight:bold;
+border-bottom:1px solid #ffffff99;
+}
+.legal a{font-size:12px;padding:7px 11px}
+.legal .delete{color:#e00040}
+.footer{
+text-align:center;padding:25px 10px 30px;
+border-top:4px solid white;
+background:linear-gradient(100deg,#d5a4f8,#ffdaef,#cba1f5);
+color:#421078;
+}
+.footer strong{
+display:block;font:italic bold clamp(23px,3vw,34px) Georgia,serif;
+margin-bottom:10px;
+}
+.footer small{font-size:13px;font-weight:bold}
+.footer-hearts{font-size:26px;color:#ed168b;margin-bottom:5px}
+.disclaimer{text-align:center;font-size:10px;color:#55217b;padding:7px}
+@media(max-width:1050px){
+.layout{grid-template-columns:170px minmax(0,1fr)}
+.right{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.right .panel{margin-bottom:0}
+.discover-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:700px){
+.top{min-height:100px;padding:10px}
+.logo-hearts{font-size:40px}
+.top-actions{font-size:18px}
+.logo h1{font-size:30px}
+.logo p{font-size:11px}
+.layout{display:flex;flex-direction:column;padding:8px}
+.left{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.left .panel{margin-bottom:0}
+.nav a{font-size:13px;padding:9px 6px;gap:5px}
+.nav-icon{font-size:19px;width:25px}
+.side-list{display:none}
+.promo strong{font-size:18px}
+.promo .pink-button{font-size:11px;padding:8px}
+.hero{height:210px}
+.hero-copy{right:2%;width:62%;top:13%}
+.hero-copy h2{font-size:25px}
+.hero-copy h3{font-size:19px}
+.palm{font-size:38px}
+.couple{left:1%;transform:scale(.8);transform-origin:bottom left}
+.discover-grid{grid-template-columns:repeat(3,1fr)}
+.discover-card{min-height:105px}
+.discover-card .symbol{font-size:32px}
+.discover-card strong{font-size:13px}
+.discover-card small{font-size:10px}
+.features{grid-template-columns:1fr}
+.members-grid{grid-template-columns:repeat(3,1fr)}
+.member:nth-child(n+4){display:none}
+.right{display:grid;grid-template-columns:1fr 1fr}
+.right .legal{grid-column:1/-1}
+.online-people span{width:35px;height:35px;font-size:20px}
+}
 </style>
 </head>
 <body>
-<header>
-<div class="heart">♡</div>
-<div class="brand">💜 Real Connections 💗<small>Meet people. Make friends. Find love. ❤️</small></div>
-<div>🔔　💬　👤</div>
+<div class="page">
+
+<header class="top" id="home">
+<div class="logo-hearts">💜♡</div>
+<div class="logo">
+<h1>Real Connections</h1>
+<p>Meet people. Make friends. Find love. 💗</p>
+</div>
+<div class="top-actions">
+<a href="#quick" aria-label="Notifications">🔔<sup class="notice">3</sup></a>
+<a href="#chat" aria-label="Messages">💬</a>
+<a href="#account" aria-label="Account">👤</a>
+</div>
 </header>
 
 <div class="layout">
-<aside>
-<div class="panel menu">
-<h2>♡ Explore</h2>
-<a href="#">⌂ Home</a><a href="#">📍 Near You</a>
-<a href="#">◉ Live</a><a href="#">💗 Match</a>
-<a href="#">💬 Chat</a><a href="#">💖 My Likes</a>
-<hr>
-<a href="#">📹 Go Live　LIVE</a><a href="#">🎙 Voice Rooms　NEW</a>
+
+<!-- LEFT NAVIGATION -->
+<aside class="left">
+<section class="panel nav">
+<a class="active" href="#home"><span class="nav-icon">⌂</span>Home</a>
+<a href="#discover"><span class="nav-icon">📍</span>Near You</a>
+<a href="#live"><span class="nav-icon">◉</span>Live</a>
+<a href="#discover"><span class="nav-icon">💗</span>Match</a>
+<a href="#chat"><span class="nav-icon">💬</span>Chat</a>
+<a href="#members"><span class="nav-icon">💖</span>My Likes</a>
+<div class="nav-divider"></div>
+<a href="#live"><span class="nav-icon">📹</span>Go Live <span class="tag">LIVE</span></a>
+<a href="#rooms"><span class="nav-icon">🎙️</span>Voice Rooms <span class="tag">NEW</span></a>
+</section>
+
+<section class="panel">
+<div class="panel-heading">Live Features 💗</div>
+<div class="side-list">
+<a href="#live">📸 1 on 1 Private Video Chat</a>
+<a href="#live">⭐ For You</a>
+<a href="#live">🌟 Trending</a>
+<a href="#live">📍 Nearby</a>
+<a href="#live">⭐ Favorite</a>
+<a href="#live">⚔️ VS Date</a>
+<a href="#live">✨ New</a>
+<a href="#live">🏆 Leaderboard</a>
 </div>
-<div class="panel menu">
-<h2>Live Features 💗</h2>
-<a href="#">⭐ For You</a><a href="#">🌟 Trending</a>
-<a href="#">📍 Nearby</a><a href="#">⭐ Favorite</a>
-<a href="#">⚔ VS</a><a href="#">📅 Date</a>
-<a href="#">✨ New</a><a href="#">🏆 Leaderboard</a>
-</div>
-<div class="panel" style="text-align:center">
-<h2>💗 Find Your Perfect Match</h2>
-<a class="btn" href="#join">Start Exploring ♥</a>
-</div>
+</section>
+
+<section class="panel promo">
+<strong>♡ Find Your<br>Perfect Match ♡</strong>
+<a class="pink-button" href="#account">Start Exploring ♥</a>
+</section>
 </aside>
 
+<!-- CENTER DASHBOARD -->
 <main>
+
 <section class="hero">
-<div><div style="font-size:48px">🌴 💗 🌅</div>
-<h1>Real Connections</h1>
-<p>Where Real People<br>Come Together 💜</p>
-<a class="btn" href="#join">Join Now Free</a></div>
+<div class="palm">🌴</div>
+<div class="couple">
+<div class="person"></div>
+<div class="person two"></div>
+</div>
+<div class="hero-copy">
+<h2>Real Connections</h2>
+<h3>Where Real People<br>Come Together 💗</h3>
+<a class="pink-button" href="#account">Join Now Free</a>
+</div>
+<div class="palm right">🌴</div>
+<div class="hero-hearts">♡ ♥</div>
+<div class="hero-hearts right">♡ ♡</div>
 </section>
 
-<section class="panel discover">
+<section class="panel discover" id="discover">
 <h2>💗 Discover</h2>
-<div class="tiles">
-<div class="tile"><span class="emoji">📍</span><strong>Near You</strong><small>Find people nearby</small></div>
-<div class="tile"><span class="emoji">📡</span><strong>Live</strong><small>Watch live streams</small></div>
-<div class="tile"><span class="emoji">💗</span><strong>Match</strong><small>Find your match</small></div>
-<div class="tile"><span class="emoji">💬</span><strong>Chat</strong><small>Start chatting</small></div>
-<div class="tile"><span class="emoji">💞</span><strong>My Likes</strong><small>See who likes you</small></div>
-<div class="tile"><span class="emoji">🎙</span><strong>Voice Rooms</strong><small>Join voice chat rooms</small></div>
+<div class="discover-grid">
+<a class="discover-card" href="#members"><span class="symbol">📍</span><strong>Near You</strong><small>Find people<br>nearby</small></a>
+<a class="discover-card" href="#live"><span class="symbol">📡</span><strong>Live</strong><small>Watch live<br>streams</small></a>
+<a class="discover-card" href="#members"><span class="symbol">💗</span><strong>Match</strong><small>Find your<br>match</small></a>
+<a class="discover-card" href="#chat"><span class="symbol">💬</span><strong>Chat</strong><small>Start chatting</small></a>
+<a class="discover-card" href="#members"><span class="symbol">🤝</span><strong>My Likes</strong><small>See who likes<br>you</small></a>
+<a class="discover-card" href="#rooms"><span class="symbol">🎙️</span><strong>Voice Rooms</strong><small>Join voice<br>chat rooms</small></a>
 </div>
 </section>
 
-<div class="media">
-<section class="panel">
+<div class="features">
+
+<section class="panel feature" id="live">
+<div class="feature-header">
 <h2>📹 Go Live – Video Streaming</h2>
-<div class="livepreview">💗<br>Live Video Streaming<br><small>Coming Soon</small></div>
-</section>
-<section class="panel">
-<h2>🎧 Voice Chat Rooms</h2>
-<button>Create Room</button>
-<div class="rooms" style="margin-top:12px">
-<div class="room">💗 Singles Lounge</div><div class="room">💋 Dating Lounge</div>
-<div class="room">👥 Friendship Room</div><div class="room">🌎 Around the World</div>
-<div class="room">🌴 California Room</div><div class="room">☕ Late Night Chat</div>
-<div class="room">🎵 Music Lounge</div><div class="room">🎙 Open Mic</div>
+<a class="pink-button" href="#account">Go Live</a>
+</div>
+<div class="video">
+<span class="live-label">LIVE PREVIEW</span>
+<div class="chat-comments">
+💬 Beautiful! 💕<br>
+💬 You're amazing! ❤️<br>
+💬 Love this! 😍
+</div>
 </div>
 </section>
+
+<section class="panel feature" id="rooms">
+<div class="feature-header">
+<h2>🎧 Voice Chat Rooms</h2>
+<a class="pink-button" href="#account">Create Room</a>
+</div>
+<div class="rooms">
+<div class="room"><span class="emoji">💗</span><div><strong>Singles Lounge</strong><small>♟ 245 online*</small></div></div>
+<div class="room"><span class="emoji">💋</span><div><strong>Dating Lounge</strong><small>♟ 210 online*</small></div></div>
+<div class="room"><span class="emoji">👥</span><div><strong>Friendship Room</strong><small>♟ 98 online*</small></div></div>
+<div class="room"><span class="emoji">🌎</span><div><strong>Around the World</strong><small>♟ 175 online*</small></div></div>
+<div class="room"><span class="emoji">🌴</span><div><strong>California Room</strong><small>♟ 120 online*</small></div></div>
+<div class="room"><span class="emoji">☕</span><div><strong>Late Night Chat</strong><small>♟ 93 online*</small></div></div>
+<div class="room"><span class="emoji">🎵</span><div><strong>Music Lounge</strong><small>♟ 87 online*</small></div></div>
+<div class="room"><span class="emoji">🎤</span><div><strong>Open Mic</strong><small>♟ 72 online*</small></div></div>
+</div>
+</section>
+
 </div>
 
-<section class="panel" style="margin-top:12px">
+<section class="panel members" id="members">
+<div class="members-heading">
 <h2>👥 Popular Members 💗</h2>
-<div class="members">
-<div class="member"><div class="avatar">👩🏻</div><span class="online">● Online</span><strong>Angelina 💕</strong>26 · Los Angeles</div>
-<div class="member"><div class="avatar">👩🏽</div><span class="online">● Online</span><strong>Sammy 💕</strong>29 · San Diego</div>
-<div class="member"><div class="avatar">👩🏻</div><span class="online">● Online</span><strong>Tiffany 💕</strong>32 · Phoenix</div>
-<div class="member"><div class="avatar">👩🏼</div><span class="online">● Online</span><strong>Jessica 💕</strong>28 · Las Vegas</div>
-<div class="member"><div class="avatar">👩🏾</div><span class="online">● Online</span><strong>Maria 💕</strong>25 · Miami</div>
+<a class="pink-button" href="#account" style="padding:6px 12px;font-size:12px">See all ›</a>
+</div>
+<div class="members-grid">
+<div class="member"><div class="member-photo">👩🏻</div><div class="member-info"><small>🟢 Online preview</small><strong>Angelina ❤️</strong><span>26 · Los Angeles</span></div></div>
+<div class="member"><div class="member-photo">👩🏽</div><div class="member-info"><small>🟢 Online preview</small><strong>Sammy ❤️</strong><span>29 · San Diego</span></div></div>
+<div class="member"><div class="member-photo">👩🏻</div><div class="member-info"><small>🟢 Online preview</small><strong>Tiffany ❤️</strong><span>32 · Phoenix</span></div></div>
+<div class="member"><div class="member-photo">👩🏼</div><div class="member-info"><small>🟢 Online preview</small><strong>Jessica ❤️</strong><span>28 · Las Vegas</span></div></div>
+<div class="member"><div class="member-photo">👩🏾</div><div class="member-info"><small>🟢 Online preview</small><strong>Maria ❤️</strong><span>25 · Miami</span></div></div>
 </div>
 </section>
+
 </main>
 
+<!-- RIGHT SIDEBAR -->
 <aside class="right">
-<div class="panel">
-<h2>🟢 Online Now</h2>
-<div style="font-size:30px;text-align:center">👩🏻 👨🏽 👩🏼 👨🏻</div>
-<p style="text-align:center">1,245 members online</p>
+
+<section class="panel">
+<div class="panel-heading">🟢 Online Now</div>
+<div class="online-people">
+<span>👩🏻</span><span>👨🏽</span><span>👩🏼</span><span>👨🏻</span>
 </div>
-<div class="panel menu">
-<h2>⚡ Quick Links</h2>
-<a href="#">👤 My Account</a><a href="#">💎 Dating Filters</a>
-<a href="#">🔔 Notifications</a><a href="#">🔒 Privacy Settings</a>
-<a href="#">⚙ Incognito Mode</a>
-</div>
-<div class="panel menu">
-<h2>🛡 Help & Legal</h2>
-<a href="#">Questions or Problems?</a><a href="#">Legal Notice</a>
-<a href="#">Help Center</a><a href="#">Legal Information</a>
-<a href="#">Privacy Policy</a><a href="#">Terms and Conditions</a>
-<a href="#">Compliance</a><a href="#">Safety Policy</a>
-<a href="#">Community Guidelines</a><a href="#">Licenses</a>
-<a href="#" style="color:red">🗑 Delete Account</a>
-</div>
+<div class="online-count">Member preview · Live count coming soon</div>
+</section>
+
+<section class="panel quick" id="quick">
+<div class="panel-heading">⚡ Quick Links</div>
+<a href="#account">👤 My Account</a>
+<a href="#discover">💎 Dating Filters</a>
+<a href="#account">🔔 Notifications</a>
+<a href="#safety">🔒 Privacy Settings</a>
+<a href="#safety">⚙️ Incognito Mode</a>
+</section>
+
+<section class="panel legal" id="safety">
+<div class="panel-heading">🛡 Help & Legal</div>
+<a href="#safety">❔ Questions or Problems?</a>
+<a href="#safety">📜 Legal Notice</a>
+<a href="#safety">❔ Help Center</a>
+<a href="#safety">📄 Legal Information</a>
+<a href="#safety">🔐 Privacy Policy</a>
+<a href="#safety">📄 Terms and Conditions</a>
+<a href="#safety">🛡 Compliance</a>
+<a href="#safety">🛡 Safety Policy</a>
+<a href="#safety">👥 Community Guidelines</a>
+<a href="#safety">📄 Licenses</a>
+<a class="delete" href="#account">🗑 Delete Account</a>
+</section>
+
 </aside>
 </div>
 
-<footer id="join">
-<div class="signature">Made with love from MARC.LAY 💗</div>
-Real Connections © 2026　|　Safe · Friendly · Respectful Community
+<footer class="footer">
+<div class="footer-hearts">♡ ♥ ♡</div>
+<strong>Made with love from MARC.LAY ♥</strong>
+<small>Real Connections © 2026 &nbsp; | &nbsp; Safe · Friendly · Respectful Community</small>
 </footer>
+<p class="disclaimer">*Member names, room counts and online indicators are illustrative design previews, not live member activity.</p>
+
+</div>
 </body>
 </html>
