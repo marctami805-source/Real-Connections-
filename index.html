@@ -1,61 +1,412 @@
-ba72f661
-Update index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8b35d7">
+<title>Real Connections — Meet people. Make friends. Find love.</title>
+<meta name="description" content="Real Connections — a friendly, adults-only community to meet people and make meaningful connections.">
+<style>
+:root{
+  --purple:#4d168f;--deep:#26065f;--pink:#ff168d;--pink2:#ff63c2;
+  --lav:#f5dcff;--panel:rgba(255,244,255,.94);--ink:#19004f;
+  --line:rgba(104,35,172,.28);--shadow:0 7px 22px rgba(54,0,112,.24);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;color:var(--ink);font-family:Arial,Helvetica,sans-serif;
+ background:linear-gradient(180deg,#9c55dc 0%,#f8b8ed 30%,#d8a2f5 68%,#7c3ab7 100%);
+ min-height:100vh
+}
+button,a{font:inherit}
+button{cursor:pointer}
+.site-bg{
+ position:fixed;inset:0;z-index:-2;
+ background:linear-gradient(180deg,rgba(52,0,100,.12),rgba(255,168,224,.22)),
+ url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=85') center/cover;
+ opacity:.28
+}
+.topbar{
+ min-height:145px;padding:12px 22px;display:flex;align-items:center;
+ justify-content:space-between;gap:16px;
+ background:linear-gradient(100deg,rgba(255,207,247,.94),rgba(186,116,245,.9),rgba(255,203,241,.94));
+ border-bottom:3px solid rgba(255,255,255,.8);box-shadow:0 5px 18px #4a087755
+}
+.brand{display:flex;align-items:center;gap:18px;min-width:0}
+.brand-mark{font-size:66px;line-height:1;filter:drop-shadow(0 3px 5px #ed1a9d)}
+.brand h1{
+ font-family:"Brush Script MT","Segoe Script",cursive;
+ font-size:clamp(38px,5vw,68px);line-height:.95;margin:0;color:#4a087e;
+ text-shadow:2px 2px #fff,0 0 13px #ff8be4
+}
+.tagline{
+ font-family:"Brush Script MT","Segoe Script",cursive;
+ font-size:clamp(18px,2vw,27px);font-weight:bold;margin:8px 0 0;color:#4a087e
+}
+.top-actions{display:flex;align-items:center;gap:10px}
+.round-btn{
+ border:1px solid #fff;background:#fff5ff;color:#4b138b;border-radius:50%;
+ width:46px;height:46px;font-size:21px;box-shadow:var(--shadow);position:relative
+}
+.count{position:absolute;right:-3px;top:-5px;background:#f0005d;color:white;border-radius:50%;font-size:12px;padding:3px 6px}
+.avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid white;box-shadow:var(--shadow)}
+.layout{
+ max-width:1600px;margin:14px auto;padding:0 12px;
+ display:grid;grid-template-columns:205px minmax(0,1fr) 215px;gap:12px
+}
+.panel{background:var(--panel);border:2px solid rgba(255,255,255,.95);border-radius:17px;box-shadow:var(--shadow);overflow:hidden}
+.side-nav{padding:10px;background:linear-gradient(160deg,#8d42d5,#3c087d)}
+.nav-link{
+ display:flex;align-items:center;gap:12px;padding:12px 10px;color:white;
+ text-decoration:none;font-weight:bold;border-radius:13px;margin:2px 0;transition:.18s
+}
+.nav-link:hover,.nav-link.active{background:linear-gradient(100deg,#ff5ab7,#e90083);box-shadow:0 3px 12px #29005288}
+.nav-icon{font-size:24px;width:30px;text-align:center}
+.nav-sep{height:1px;background:#ffffff88;margin:9px 4px}
+.side-card{
+ margin-top:12px;padding:12px;background:var(--panel);border-radius:16px;
+ border:2px solid white;box-shadow:var(--shadow)
+}
+.side-card h3{margin:0 0 10px;font-size:18px;color:#421080}
+.side-card a{display:block;padding:7px 2px;color:#25005d;text-decoration:none;font-weight:bold}
+.side-card a:hover{color:#e60082}
+.promo{
+ background:linear-gradient(145deg,#ffb6e7,#a75ce5);text-align:center;
+ font-family:"Brush Script MT","Segoe Script",cursive;font-size:24px;font-weight:bold;color:#4b087d
+}
+.promo button,.primary{
+ border:0;border-radius:30px;background:linear-gradient(100deg,#ff62b8,#ed007b);
+ color:white;padding:12px 22px;font-weight:bold;box-shadow:0 4px 12px #9b006c55
+}
+main{min-width:0}
+.hero{
+ min-height:228px;position:relative;display:flex;align-items:center;
+ justify-content:flex-end;padding:25px 5%;
+ background:linear-gradient(90deg,rgba(29,0,65,.12),rgba(255,174,228,.15)),
+ url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=85') center 48%/cover;
+ border:2px solid white;border-radius:18px;box-shadow:var(--shadow);overflow:hidden
+}
+.hero:before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(90deg,rgba(31,0,67,.05),rgba(255,211,246,.6) 55%,rgba(255,224,248,.4))
+}
+.hero-copy{position:relative;max-width:470px;text-align:center}
+.hero-copy h2{
+ font-family:"Brush Script MT","Segoe Script",cursive;
+ font-size:clamp(34px,4vw,54px);line-height:1;margin:0 0 8px;
+ color:#4b087e;text-shadow:1px 2px white
+}
+.hero-copy p{
+ font-family:"Brush Script MT","Segoe Script",cursive;
+ font-size:clamp(23px,2.7vw,34px);font-weight:bold;margin:0 0 18px;color:#4b087e
+}
+.section{
+ margin-top:12px;padding:11px;background:var(--panel);
+ border:2px solid white;border-radius:17px;box-shadow:var(--shadow)
+}
+.section-title{font-size:21px;font-weight:800;margin:0 0 10px;color:#21005f;display:flex;align-items:center;gap:8px}
+.discover-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.discover-card{
+ min-height:128px;border:1px solid #c89bea;border-radius:15px;
+ background:linear-gradient(160deg,#fff,#efcfff);padding:10px 5px;
+ text-align:center;color:#30006f;box-shadow:0 3px 8px #5c199a22
+}
+.discover-card .big{display:block;font-size:36px;margin-bottom:5px}
+.discover-card strong{display:block;font-size:15px}
+.discover-card small{display:block;margin-top:5px;font-size:12px;line-height:1.25}
+.media-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:10px;margin-top:12px}
+.media-panel{
+ background:var(--panel);border:2px solid white;border-radius:17px;
+ box-shadow:var(--shadow);padding:10px;min-width:0
+}
+.media-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:bold;font-size:18px;margin-bottom:9px}
+.live-photo{height:220px;border-radius:13px;position:relative;overflow:hidden;background:#7b39b5}
+.live-photo img{width:100%;height:100%;object-fit:cover}
+.live-label{position:absolute;top:10px;left:10px;background:#f0005d;color:white;padding:5px 10px;border-radius:20px;font-weight:bold}
+.live-caption{position:absolute;bottom:0;left:0;right:0;padding:25px 12px 12px;color:white;font-weight:bold;background:linear-gradient(transparent,#16002dcc)}
+.room-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.room{
+ border:1px solid #d1a3ee;background:linear-gradient(130deg,#fff,#f0d5ff);
+ padding:12px 9px;border-radius:13px;color:#30006f;font-weight:bold;
+ text-align:left;min-height:62px
+}
+.room span{display:block;font-size:12px;font-weight:normal;margin-top:4px}
+.member-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.member{border:1px solid #d3a3ed;background:linear-gradient(#fff,#f3d8ff);border-radius:13px;overflow:hidden}
+.member img{width:100%;height:112px;object-fit:cover;display:block}
+.member-info{padding:7px;font-size:13px;font-weight:bold}
+.member-info small{display:block;font-weight:normal;margin-top:4px}
+.online-dot{display:inline-block;width:8px;height:8px;background:#16c66b;border-radius:50%;margin-right:4px}
+.online-people{display:flex;gap:5px;justify-content:center;padding:6px 0}
+.online-people img{width:43px;height:43px;object-fit:cover;border-radius:50%;border:2px solid white}
+.right-card{
+ padding:12px;margin-bottom:12px;background:var(--panel);
+ border:2px solid white;border-radius:17px;box-shadow:var(--shadow)
+}
+.right-card h3{font-size:18px;margin:0 0 8px;color:#23005e}
+.online-count{text-align:center;font-weight:bold;margin:5px 0 0}
+.quick a,.legal a{display:flex;align-items:center;gap:9px;padding:7px 2px;text-decoration:none;color:#24005d;font-weight:bold;font-size:14px}
+.quick a:hover,.legal a:hover{text-decoration:underline;color:#e40083}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;font-weight:bold;font-size:14px;padding:7px 0}
+.switch{width:42px;height:23px;border:0;border-radius:20px;background:#aaa;padding:3px}
+.switch:after{content:"";display:block;width:17px;height:17px;background:white;border-radius:50%;transition:.2s}
+.switch.on{background:#8a24d2}
+.switch.on:after{transform:translateX(19px)}
+footer{
+ text-align:center;padding:24px 12px 30px;margin-top:15px;color:#3c0873;
+ background:linear-gradient(180deg,rgba(255,196,242,.45),rgba(255,224,248,.92));
+ border-top:2px solid white
+}
+.signature{font-family:"Brush Script MT","Segoe Script",cursive;font-size:clamp(25px,3vw,36px);font-style:italic;margin:0 0 12px}
+footer small{font-weight:bold}
+.toast{
+ position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+ background:#31006b;color:white;padding:12px 18px;border-radius:25px;
+ box-shadow:var(--shadow);display:none;z-index:10
+}
+.age-overlay{
+ position:fixed;inset:0;background:rgba(24,0,51,.88);z-index:20;
+ display:flex;align-items:center;justify-content:center;padding:18px
+}
+.age-box{
+ max-width:440px;width:100%;background:linear-gradient(145deg,#fff0ff,#e4c1ff);
+ border:3px solid white;border-radius:22px;padding:26px;text-align:center;box-shadow:0 12px 50px #0008
+}
+.age-box h2{font-family:"Brush Script MT","Segoe Script",cursive;font-size:42px;color:#4a087e;margin:0 0 8px}
+.age-box p{line-height:1.5}
+.age-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.age-actions button{border:0;border-radius:24px;padding:12px 18px;font-weight:bold}
+.age-yes{background:#e90083;color:white}
+.age-no{background:#ddd;color:#333}
+@media(max-width:1050px){
+ .layout{grid-template-columns:180px minmax(0,1fr)}
+ .right-column{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+ .right-card{margin:0}
+ .discover-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:700px){
+ .topbar{min-height:105px;padding:10px}
+ .brand-mark{font-size:45px}
+ .top-actions .round-btn{width:39px;height:39px}
+ .top-actions .avatar{width:40px;height:40px}
+ .layout{display:flex;flex-direction:column;padding:0 8px}
+ .left-column{order:2}
+ .right-column{order:3;display:grid;grid-template-columns:1fr 1fr}
+ .side-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+ .nav-link{justify-content:center;flex-direction:column;gap:2px;padding:8px 2px;font-size:12px}
+ .nav-icon{font-size:20px}
+ .left-column .side-card{display:none}
+ .hero{min-height:205px;padding:18px}
+ .hero-copy{max-width:75%}
+ .media-grid{grid-template-columns:1fr}
+ .discover-grid{grid-template-columns:repeat(3,1fr)}
+ .member-grid{grid-template-columns:repeat(3,1fr)}
+ .member:nth-child(n+4){display:none}
+ .member img{height:125px}
+ .right-column .right-card:last-child{grid-column:1/-1}
+}
+@media(max-width:420px){
+ .brand-mark{font-size:35px}
+ .brand h1{font-size:34px}
+ .tagline{font-size:16px}
+ .top-actions{gap:5px}
+ .top-actions .round-btn{width:34px;height:34px;font-size:17px}
+ .hero-copy h2{font-size:31px}
+ .hero-copy p{font-size:22px}
+ .discover-card{min-height:112px}
+ .discover-card .big{font-size:30px}
+ .right-column{grid-template-columns:1fr}
+ .right-column .right-card:last-child{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<div class="site-bg" aria-hidden="true"></div>
 
-Ready
-43s
-Build
-main
-by marctami805-source
-12m ago, Dec 9, 2026, 20:09:21 UTC
-6f0bce86
-Update index.html
-Ready
-32s
-Build
-main
-by marctami805-source
-23m ago, Dec 9, 2026, 19:58:16 UTC
-2a77c87b
-Update index.html
-Ready
-41s
-Build
-main
-by marctami805-source
-32m ago, Dec 9, 2026, 19:49:16 UTC
-dc51266c
-Create index.html
-Ready
-45s
-Build
-main
-by marctami805-source
-1h ago, Dec 9, 2026, 19:20:57 UTC
+<header class="topbar">
+ <div class="brand">
+  <div class="brand-mark" aria-hidden="true">💞</div>
+  <div>
+   <h1>Real Connections</h1>
+   <p class="tagline">Meet people. Make friends. Find love. 💗</p>
+  </div>
+ </div>
+ <div class="top-actions">
+  <button class="round-btn" aria-label="Notifications" onclick="notify('You are all caught up!')">♟<span class="count">3</span></button>
+  <button class="round-btn" aria-label="Messages" onclick="notify('Messages will appear here after you sign in.')">💬</button>
+  <img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Profile avatar">
+ </div>
+</header>
 
-Empty commit message
-Failed
-19s
-Build
-main
-by API token
-1d ago, Dec 8, 2026, 01:54:45 UTC
+<div class="layout">
+ <aside class="left-column">
+  <nav class="side-nav panel" aria-label="Main navigation">
+   <a class="nav-link active" href="#home"><span class="nav-icon">⌂</span>Home</a>
+   <a class="nav-link" href="#discover"><span class="nav-icon">📍</span>Near You</a>
+   <a class="nav-link" href="#live"><span class="nav-icon">📡</span>Live</a>
+   <a class="nav-link" href="#discover"><span class="nav-icon">💗</span>Match</a>
+   <a class="nav-link" href="#chat"><span class="nav-icon">💬</span>Chat</a>
+   <a class="nav-link" href="#members"><span class="nav-icon">💞</span>My Likes</a>
+   <div class="nav-sep"></div>
+   <a class="nav-link" href="#live"><span class="nav-icon">🎥</span>Go Live <b>LIVE</b></a>
+   <a class="nav-link" href="#rooms"><span class="nav-icon">🎙️</span>Voice Rooms <b>NEW</b></a>
+  </nav>
+  <section class="side-card">
+   <h3>⭐ Live Features 💗</h3>
+   <a href="#members">🌟 For You</a>
+   <a href="#members">💜 Trending</a>
+   <a href="#discover">📍 Nearby</a>
+   <a href="#members">⭐ Favorites</a>
+   <a href="#discover">📅 Date</a>
+   <a href="#members">🏆 Leaderboard</a>
+  </section>
+  <section class="side-card promo">
+   Find Your<br>Perfect Match 💕
+   <p><button onclick="notify('Create an account to start exploring.')">Start Exploring ♥</button></p>
+  </section>
+ </aside>
 
-Empty commit message
-Failed
-12s
-Build
-main
-by API token
-1d ago, Dec 8, 2026, 01:53:47 UTC
-a77b1c84
-Manually deployed
-Ready
-Dashboard
-by laygomarc
-1d ago, Dec 8, 2026, 01:53:43 UTC
-7f2ff857
-Manually deployed
-Ready
-Dashboard
-by laygomarc
-1d ago
+ <main id="home">
+  <section class="hero">
+   <div class="hero-copy">
+    <h2>Real Connections</h2>
+    <p>Where Real People<br>Come Together 💜</p>
+    <button class="primary" onclick="notify('Account registration will be enabled after secure age verification is connected.')">Join Now Free</button>
+   </div>
+  </section>
+
+  <section class="section" id="discover">
+   <h2 class="section-title">💗 Discover</h2>
+   <div class="discover-grid">
+    <button class="discover-card" onclick="notify('Nearby discovery will be available after sign-in and location permission.')"><span class="big">📍</span><strong>Near You</strong><small>Find people nearby</small></button>
+    <button class="discover-card" onclick="notify('Live streams are coming soon.')"><span class="big">📡</span><strong>Live</strong><small>Watch live streams</small></button>
+    <button class="discover-card" onclick="notify('Matching will be available to verified adult members.')"><span class="big">💗</span><strong>Match</strong><small>Find your match</small></button>
+    <button class="discover-card" onclick="notify('Private chat will be available after sign-in.')"><span class="big">💬</span><strong>Chat</strong><small>Start chatting</small></button>
+    <button class="discover-card" onclick="notify('Your likes will appear here after sign-in.')"><span class="big">💞</span><strong>My Likes</strong><small>See who likes you</small></button>
+    <button class="discover-card" onclick="notify('Voice rooms are coming soon.')"><span class="big">🎙️</span><strong>Voice Rooms</strong><small>Join voice chat rooms</small></button>
+   </div>
+  </section>
+
+  <div class="media-grid">
+   <section class="media-panel" id="live">
+    <div class="media-head">
+     <span>🎥 Go Live — Video Streaming</span>
+     <button class="primary" onclick="notify('Live streaming is not enabled yet.')">Go Live</button>
+    </div>
+    <div class="live-photo">
+     <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85" alt="Sample community creator portrait">
+     <span class="live-label">LIVE PREVIEW</span>
+     <div class="live-caption">Community video preview<br><small>Sample image — live streaming is not connected yet.</small></div>
+    </div>
+   </section>
+   <section class="media-panel" id="rooms">
+    <div class="media-head">
+     <span>🎧 Voice Chat Rooms</span>
+     <button class="primary" onclick="notify('Room creation is coming soon.')">Create Room</button>
+    </div>
+    <div class="room-grid">
+     <button class="room" onclick="notify('Singles Lounge is coming soon.')">💗 Singles Lounge<span>👥 Community room</span></button>
+     <button class="room" onclick="notify('Dating Lounge is coming soon.')">💋 Dating Lounge<span>👥 Community room</span></button>
+     <button class="room" onclick="notify('Friendship Room is coming soon.')">👥 Friendship Room<span>👥 Community room</span></button>
+     <button class="room" onclick="notify('Around the World is coming soon.')">🌎 Around the World<span>👥 Community room</span></button>
+     <button class="room" onclick="notify('California Room is coming soon.')">🌴 California Room<span>👥 Community room</span></button>
+     <button class="room" onclick="notify('Late Night Chat is coming soon.')">☕ Late Night Chat<span>👥 Community room</span></button>
+     <button class="room" onclick="notify('Music Lounge is coming soon.')">🎵 Music Lounge<span>👥 Community room</span></button>
+     <button class="room" onclick="notify('Open Mic is coming soon.')">🎙️ Open Mic<span>👥 Community room</span></button>
+    </div>
+   </section>
+  </div>
+
+  <section class="section" id="members">
+   <h2 class="section-title">👥 Popular Members 💗 <span style="margin-left:auto;font-size:13px"><a href="#members">See All ›</a></span></h2>
+   <div class="member-grid">
+    <article class="member"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80" alt="Sample member portrait"><div class="member-info"><span class="online-dot"></span>Online<small>Sample profile · Adult members only</small></div></article>
+    <article class="member"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Sample member portrait"><div class="member-info"><span class="online-dot"></span>Online<small>Sample profile · Adult members only</small></div></article>
+    <article class="member"><img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=400&q=80" alt="Sample member portrait"><div class="member-info"><span class="online-dot"></span>Online<small>Sample profile · Adult members only</small></div></article>
+    <article class="member"><img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=400&q=80" alt="Sample member portrait"><div class="member-info"><span class="online-dot"></span>Online<small>Sample profile · Adult members only</small></div></article>
+    <article class="member"><img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=400&q=80" alt="Sample member portrait"><div class="member-info"><span class="online-dot"></span>Online<small>Sample profile · Adult members only</small></div></article>
+   </div>
+  </section>
+ </main>
+
+ <aside class="right-column">
+  <section class="right-card">
+   <h3>🟢 Online Now</h3>
+   <div class="online-people">
+    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="">
+    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="">
+    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="">
+    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80" alt="">
+   </div>
+   <p class="online-count">Member activity preview</p>
+  </section>
+  <section class="right-card quick">
+   <h3>⚡ Quick Links</h3>
+   <a href="#account" onclick="notify('Account settings will be available after sign-in.')">👤 My Account</a>
+   <a href="#discover" onclick="notify('Dating filters are coming soon.')">💜 Dating Filters</a>
+   <a href="#home" onclick="notify('You are all caught up!')">🔔 Notifications</a>
+   <a href="#safety" onclick="notify('Privacy settings are coming soon.')">🔒 Privacy Settings</a>
+   <div class="toggle-row">Incognito Mode <button id="incognito" class="switch" aria-label="Toggle incognito mode" onclick="this.classList.toggle('on');notify('Preview setting changed. Sign-in is required to save it.')"></button></div>
+  </section>
+  <section class="right-card legal" id="safety">
+   <h3>🛡 Help &amp; Legal</h3>
+   <a href="#help" onclick="notify('Help center is being prepared.')">❔ Questions or Problems?</a>
+   <a href="#legal" onclick="notify('Legal notice page is being prepared.')">📄 Legal Notice</a>
+   <a href="#help" onclick="notify('Help center is being prepared.')">❓ Help Center</a>
+   <a href="#legal" onclick="notify('Privacy policy page is being prepared.')">🔐 Privacy Policy</a>
+   <a href="#legal" onclick="notify('Terms page is being prepared.')">📋 Terms and Conditions</a>
+   <a href="#safety" onclick="notify('Safety resources are being prepared.')">🛡 Safety Policy</a>
+   <a href="#safety" onclick="notify('Community guidelines are being prepared.')">🤝 Community Guidelines</a>
+   <a href="#legal" onclick="notify('Licenses page is being prepared.')">📑 Licenses</a>
+   <a href="#account" style="color:#d90037" onclick="notify('Account deletion will be available in account settings.')">🗑 Delete Account</a>
+  </section>
+ </aside>
+</div>
+
+<footer>
+ <p class="signature">Made with love from MARC.LAY</p>
+ <small>Real Connections © 2026 | Safe · Friendly · Respectful Community</small>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="age-overlay" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+ <div class="age-box">
+  <h2 id="ageTitle">Welcome to Real Connections</h2>
+  <p><strong>Adults only — 18+.</strong><br>
+  This community is intended exclusively for adults. You must be at least 18 years old to enter. Do not continue if you are under 18.</p>
+  <div class="age-actions">
+   <button class="age-yes" onclick="enterSite()">I am 18 or older</button>
+   <button class="age-no" onclick="leaveSite()">I am under 18</button>
+  </div>
+  <p style="font-size:12px;margin-bottom:0">
+   This entry screen is an initial age notice, not identity or age verification.
+   A trusted age-verification provider must be connected before public launch.
+  </p>
+ </div>
+</div>
+
+<script>
+function notify(message){
+ const box=document.getElementById('toast');
+ box.textContent=message;
+ box.style.display='block';
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>box.style.display='none',3000);
+}
+function enterSite(){
+ // Session-only acknowledgment. This is not real age verification.
+ sessionStorage.setItem('rc_age_notice_seen','yes');
+ document.getElementById('ageGate').style.display='none';
+}
+function leaveSite(){
+ document.getElementById('ageGate').innerHTML=
+ '<div class="age-box"><h2>Thank you</h2><p>Real Connections is an adults-only community. Access is not available to anyone under 18.</p></div>';
+}
+if(sessionStorage.getItem('rc_age_notice_seen')==='yes'){
+ document.getElementById('ageGate').style.display='none';
+}
+</script>
+</body>
+</html>
