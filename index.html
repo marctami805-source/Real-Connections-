@@ -1,4 +1,97 @@
-<!DOCTYPE html><style><style>
+<!DOCTYPE html><style><style><style>
+:root {
+  --neon-blue: #00E5FF;
+  --neon-red: #FF174F;
+  --neon-green: #39FFB6;
+  --neon-purple: #7B61FF;
+  --bright-white: #F7FCFF;
+  --ocean-dark: #071725;
+  --ocean-panel: #102C40;
+}
+
+/* Brighter ocean background */
+body {
+  background:
+    radial-gradient(circle at 15% 15%, #075477 0%, transparent 38%),
+    radial-gradient(circle at 85% 75%, #32134D 0%, transparent 38%),
+    linear-gradient(135deg, #061522, #103B55, #10172F) !important;
+  color: var(--bright-white) !important;
+}
+
+/* Bright glowing headings and letters */
+h1, h2, h3, h4 {
+  color: var(--neon-blue) !important;
+  text-shadow: 0 0 8px #00E5FF, 0 0 20px #00BFFF;
+}
+
+p, label, li, span {
+  color: var(--bright-white);
+}
+
+/* Brighter panels throughout the page */
+.topbar, .sidebar, .rightbar,
+.member-card, .video-card, .room-card,
+section, .panel, .card {
+  background: linear-gradient(145deg, #123B52, #10243A) !important;
+  border: 1px solid #00BFFF !important;
+  box-shadow: 0 0 12px #00BFFF44;
+  border-radius: 14px;
+}
+
+/* Neon buttons */
+button, .button, .btn {
+  background: linear-gradient(90deg, #00BFFF, #087CFF) !important;
+  color: #FFFFFF !important;
+  border: 1px solid #5CEBFF !important;
+  font-weight: bold;
+  box-shadow: 0 0 12px #00BFFF99;
+  transition: 0.2s ease;
+}
+
+button:hover, .button:hover, .btn:hover {
+  background: linear-gradient(90deg, #FF174F, #FF4778) !important;
+  box-shadow: 0 0 18px #FF174F;
+}
+
+/* Neon links */
+a {
+  color: #39EFFF !important;
+  text-shadow: 0 0 6px #00BFFF77;
+}
+
+a:hover {
+  color: #FF4778 !important;
+}
+
+/* Bright red highlights */
+.badge, .notification, .alert {
+  background: #FF174F !important;
+  color: white !important;
+}
+
+/* Inputs */
+input, textarea, select {
+  background: #071C2C !important;
+  color: white !important;
+  border: 1px solid #00DFFF !important;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 12px #00E5FF;
+}
+
+/* Footer */
+footer {
+  background: #061522 !important;
+  color: #F7FCFF !important;
+  border-top: 2px solid #FF174F !important;
+}
+
+footer a {
+  color: #00E5FF !important;
+}
+</style>
 /* REAL CONNECTIONS - OCEAN NEON COLORS */
 
 :root {
