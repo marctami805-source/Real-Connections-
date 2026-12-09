@@ -1,80 +1,155 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Real Connections | Meet Real People</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real Connections | Meet People. Make Friends. Find Love.</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080a12;color:white;font-family:Arial,sans-serif}
-header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292435}
-.logo{font-size:25px;font-weight:bold;color:#ff3157}
-.logo span{color:#36aaff}
-nav a{color:white;text-decoration:none;margin:0 10px}
-.hero{padding:65px 8%;text-align:center;background:linear-gradient(120deg,#180d20,#101d39,#300e24)}
-.hero h1{font-size:clamp(36px,6vw,65px);margin:0 0 15px}
-.hero h1 span{color:#ff3157}
-.hero p{font-size:18px;color:#d0cbd8}
-.btn{display:inline-block;padding:14px 25px;background:#fa3158;color:white;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:15px}
-main{display:grid;grid-template-columns:200px 1fr 220px;gap:22px;padding:28px 5%}
-.panel,.member{background:#141521;border:1px solid #30283d;border-radius:14px;padding:20px}
-h2{color:#ff496b}
-.menu a{display:block;color:#ddd;text-decoration:none;padding:13px 4px}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.member{min-height:135px}
-.member h3{margin-bottom:5px}
-.member p{color:#aaa}
-.online{color:#51e49b}
-footer{text-align:center;padding:25px;color:#aaa;border-top:1px solid #30283d}
-@media(max-width:800px){main{grid-template-columns:1fr}.cards{grid-template-columns:1fr}nav{display:none}}
+body{margin:0;color:#30105f;font-family:Arial,sans-serif;background:linear-gradient(145deg,#f9d7f4,#d9c5ff,#ffc8e9);min-height:100vh}
+header{padding:18px 3%;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(100deg,#eeb9fa,#fff0fc,#e9c6ff);border-bottom:3px solid white;box-shadow:0 3px 15px #8739b866}
+.brand{text-align:center;font-size:clamp(25px,4vw,49px);font-weight:bold;font-style:italic;color:#5b1595;text-shadow:2px 2px 4px #fff}
+.brand small{display:block;font-size:17px;color:#6b238d}
+.heart{font-size:42px;color:#ed168c}
+button,.btn{border:0;border-radius:24px;padding:12px 20px;background:linear-gradient(120deg,#ff78cf,#e50079);color:white;font-weight:bold;cursor:pointer;text-decoration:none;box-shadow:0 3px 10px #a52a8b66}
+.layout{display:grid;grid-template-columns:195px minmax(0,1fr) 215px;gap:12px;padding:12px;max-width:1600px;margin:auto}
+.panel,.tile,.member{background:linear-gradient(145deg,#fff5ff,#e7d3ff);border:2px solid white;border-radius:17px;box-shadow:0 3px 12px #783bb666;padding:12px}
+.panel{margin-bottom:12px}
+h2{font-size:19px;margin:0 0 12px;color:#381078}
+.menu a{display:block;text-decoration:none;color:#36116d;padding:10px 5px;font-weight:bold;border-bottom:1px solid #d9b9f1}
+.menu a:hover,.tile:hover{background:#ffe0f5}
+.hero{height:225px;border:3px solid white;border-radius:18px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-around;text-align:center;padding:15px;background:linear-gradient(0deg,#f6a4d9aa,#f9c9ffaa),linear-gradient(110deg,#b77bdc,#ffb3a9,#ffdfac,#a879d5);box-shadow:0 4px 15px #783bb666}
+.hero h1{font-size:clamp(25px,4vw,43px);font-style:italic;margin:0;color:#56128c}
+.hero p{font-size:clamp(17px,2vw,27px);font-weight:bold;font-style:italic}
+.discover{margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.tile{text-align:center;min-height:125px;padding:12px 5px}
+.tile .emoji{font-size:36px;display:block}
+.tile strong{display:block;margin:6px 0}
+.tile small{font-size:12px}
+.media{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.livepreview{height:245px;border-radius:13px;background:linear-gradient(145deg,#c66ab5,#ffb7d6,#7142a8);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:23px;font-weight:bold;padding:15px}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.room{background:#fff0ff;border:1px solid #d5a8ed;border-radius:12px;padding:12px 5px;text-align:center;font-size:13px;font-weight:bold}
+.members{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.member{text-align:center;padding:8px;font-size:13px}
+.avatar{height:100px;border-radius:10px;background:linear-gradient(145deg,#d98fd2,#f8c5d9,#a88ae8);display:grid;place-items:center;font-size:38px}
+.member strong{display:block;margin-top:6px}
+.online{color:#129b50;font-size:12px}
+.right p{font-size:14px;margin:13px 0}
+footer{text-align:center;padding:28px 10px;background:linear-gradient(90deg,#e6b4f7,#fff0fc,#e6b4f7);border-top:3px solid white;font-weight:bold}
+footer .signature{font-size:27px;font-style:italic;color:#63208e;margin-bottom:15px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(3,1fr)}.media{grid-template-columns:1fr}.members{grid-template-columns:repeat(2,1fr)}.hero{height:auto;min-height:190px}.right{order:3}}
+@media(min-width:851px) and (max-width:1100px){.layout{grid-template-columns:155px minmax(0,1fr) 175px}.tiles{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">♥ REAL <span>CONNECTIONS</span></div>
-<nav>
-<a href="#">Home</a><a href="#discover">Discover</a><a href="#live">Live</a><a href="#chat">Chat</a><a href="#join">Join</a>
-</nav>
+<div class="heart">♡</div>
+<div class="brand">💜 Real Connections 💗<small>Meet people. Make friends. Find love. ❤️</small></div>
+<div>🔔　💬　👤</div>
 </header>
-<section class="hero">
-<h1>Real People. <span>Real Connections.</span></h1>
-<p>Meet new people, make friends and discover meaningful connections.</p>
-<a class="btn" href="#join">JOIN REAL CONNECTIONS</a>
-</section>
-<main>
-<aside class="panel menu">
-<h2>Explore</h2>
-<a href="#">⌂ Home</a>
-<a href="#discover">♡ Discover</a>
-<a href="#">◎ Near You</a>
-<a href="#live">◉ Live Streaming</a>
-<a href="#chat">✉ Messages</a>
-<a href="#">♥ My Likes</a>
-<a href="#">⚙ Settings</a>
+
+<div class="layout">
+<aside>
+<div class="panel menu">
+<h2>♡ Explore</h2>
+<a href="#">⌂ Home</a><a href="#">📍 Near You</a>
+<a href="#">◉ Live</a><a href="#">💗 Match</a>
+<a href="#">💬 Chat</a><a href="#">💖 My Likes</a>
+<hr>
+<a href="#">📹 Go Live　LIVE</a><a href="#">🎙 Voice Rooms　NEW</a>
+</div>
+<div class="panel menu">
+<h2>Live Features 💗</h2>
+<a href="#">⭐ For You</a><a href="#">🌟 Trending</a>
+<a href="#">📍 Nearby</a><a href="#">⭐ Favorite</a>
+<a href="#">⚔ VS</a><a href="#">📅 Date</a>
+<a href="#">✨ New</a><a href="#">🏆 Leaderboard</a>
+</div>
+<div class="panel" style="text-align:center">
+<h2>💗 Find Your Perfect Match</h2>
+<a class="btn" href="#join">Start Exploring ♥</a>
+</div>
 </aside>
-<section>
-<div class="panel" id="discover">
-<h2>Discover Members</h2>
-<p>Find new people and start a conversation.</p>
-<div class="cards">
-<div class="member"><h3>New Connections</h3><p>Discover people joining our community.</p></div>
-<div class="member"><h3>Popular Members</h3><p>Meet people in the community.</p></div>
-</div>
-</div>
-<div class="panel" id="live" style="margin-top:20px">
-<h2>Live & Voice Rooms</h2>
-<p>Community live experiences are coming soon.</p>
-</div>
-<div class="panel" id="chat" style="margin-top:20px">
-<h2>Private Chat</h2>
-<p>Your private messaging experience is coming soon.</p>
-</div>
-<div class="panel" id="join" style="margin-top:20px">
-<h2>Join Our Community</h2>
-<p>Real Connections is being built for adults 18 and older.</p>
-<p>Account registration and age verification are coming soon.</p>
+
+<main>
+<section class="hero">
+<div><div style="font-size:48px">🌴 💗 🌅</div>
+<h1>Real Connections</h1>
+<p>Where Real People<br>Come Together 💜</p>
+<a class="btn" href="#join">Join Now Free</a></div>
+</section>
+
+<section class="panel discover">
+<h2>💗 Discover</h2>
+<div class="tiles">
+<div class="tile"><span class="emoji">📍</span><strong>Near You</strong><small>Find people nearby</small></div>
+<div class="tile"><span class="emoji">📡</span><strong>Live</strong><small>Watch live streams</small></div>
+<div class="tile"><span class="emoji">💗</span><strong>Match</strong><small>Find your match</small></div>
+<div class="tile"><span class="emoji">💬</span><strong>Chat</strong><small>Start chatting</small></div>
+<div class="tile"><span class="emoji">💞</span><strong>My Likes</strong><small>See who likes you</small></div>
+<div class="tile"><span class="emoji">🎙</span><strong>Voice Rooms</strong><small>Join voice chat rooms</small></div>
 </div>
 </section>
-<aside class="panel">
-<h2>Community</h2>
-<p class="online">● Online community</p>
+
+<div class="media">
+<section class="panel">
+<h2>📹 Go Live – Video Streaming</h2>
+<div class="livepreview">💗<br>Live Video Streaming<br><small>Coming Soon</small></div>
+</section>
+<section class="panel">
+<h2>🎧 Voice Chat Rooms</h2>
+<button>Create Room</button>
+<div class="rooms" style="margin-top:12px">
+<div class="room">💗 Singles Lounge</div><div class="room">💋 Dating Lounge</div>
+<div class="room">👥 Friendship Room</div><div class="room">🌎 Around the World</div>
+<div class="room">🌴 California Room</div><div class="room">☕ Late Night Chat</div>
+<div class="room">🎵 Music Lounge</div><div class="room">🎙 Open Mic</div>
+</div>
+</section>
+</div>
+
+<section class="panel" style="margin-top:12px">
+<h2>👥 Popular Members 💗</h2>
+<div class="members">
+<div class="member"><div class="avatar">👩🏻</div><span class="online">● Online</span><strong>Angelina 💕</strong>26 · Los Angeles</div>
+<div class="member"><div class="avatar">👩🏽</div><span class="online">● Online</span><strong>Sammy 💕</strong>29 · San Diego</div>
+<div class="member"><div class="avatar">👩🏻</div><span class="online">● Online</span><strong>Tiffany 💕</strong>32 · Phoenix</div>
+<div class="member"><div class="avatar">👩🏼</div><span class="online">● Online</span><strong>Jessica 💕</strong>28 · Las Vegas</div>
+<div class="member"><div class="avatar">👩🏾</div><span class="online">● Online</span><strong>Maria 💕</strong>25 · Miami</div>
+</div>
+</section>
+</main>
+
+<aside class="right">
+<div class="panel">
+<h2>🟢 Online Now</h2>
+<div style="font-size:30px;text-align:center">👩🏻 👨🏽 👩🏼 👨🏻</div>
+<p style="text-align:center">1,245 members online</p>
+</div>
+<div class="panel menu">
+<h2>⚡ Quick Links</h2>
+<a href="#">👤 My Account</a><a href="#">💎 Dating Filters</a>
+<a href="#">🔔 Notifications</a><a href="#">🔒 Privacy Settings</a>
+<a href="#">⚙ Incognito Mode</a>
+</div>
+<div class="panel menu">
+<h2>🛡 Help & Legal</h2>
+<a href="#">Questions or Problems?</a><a href="#">Legal Notice</a>
+<a href="#">Help Center</a><a href="#">Legal Information</a>
+<a href="#">Privacy Policy</a><a href="#">Terms and Conditions</a>
+<a href="#">Compliance</a><a href="#">Safety Policy</a>
+<a href="#">Community Guidelines</a><a href="#">Licenses</a>
+<a href="#" style="color:red">🗑 Delete Account</a>
+</div>
+</aside>
+</div>
+
+<footer id="join">
+<div class="signature">Made with love from MARC.LAY 💗</div>
+Real Connections © 2026　|　Safe · Friendly · Respectful Community
+</footer>
+</body>
+</html>
