@@ -1,4 +1,118 @@
-<!DOCTYPE html><style>
+<!DOCTYPE html><style><style>
+/* REAL CONNECTIONS - OCEAN NEON COLORS */
+
+:root {
+  --rc-black: #101820;
+  --rc-panel: #172631;
+  --rc-blue: #00BFFF;
+  --rc-red: #FF3158;
+  --rc-white: #F4FAFF;
+  --rc-muted: #B8C9D8;
+  --rc-border: #294454;
+}
+
+body {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(5, 27, 44, .91),
+      rgba(0, 91, 133, .78)
+    ),
+    url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1800&q=85")
+    center center / cover fixed !important;
+  color: var(--rc-white) !important;
+}
+
+.topbar, .sidebar, .rightbar,
+.member, .video-card, .room {
+  background: rgba(16, 24, 32, .96) !important;
+  color: var(--rc-white) !important;
+  border: 1px solid var(--rc-border) !important;
+  box-shadow: 0 5px 24px rgba(0, 191, 255, .09) !important;
+}
+
+h1, h2, h3, h4, .brand {
+  color: var(--rc-white) !important;
+}
+
+.brand span {
+  color: var(--rc-red) !important;
+}
+
+p, .member-info p, .room p,
+.rightbar p {
+  color: var(--rc-muted) !important;
+}
+
+.primary, button.primary {
+  background: var(--rc-blue) !important;
+  color: #071923 !important;
+  border: 1px solid var(--rc-blue) !important;
+  box-shadow: 0 0 12px rgba(0, 191, 255, .24);
+}
+
+.heart, .like, .favorite {
+  color: var(--rc-red) !important;
+}
+
+.nav-link {
+  color: var(--rc-muted) !important;
+}
+
+.nav-link.active, .nav-link:hover {
+  background: rgba(0, 191, 255, .14) !important;
+  color: var(--rc-blue) !important;
+  border: 1px solid rgba(0, 191, 255, .3);
+}
+
+.soft {
+  background: rgba(0, 191, 255, .13) !important;
+  color: var(--rc-blue) !important;
+  border: 1px solid rgba(0, 191, 255, .35) !important;
+}
+
+.member:hover, .room:hover {
+  border-color: var(--rc-blue) !important;
+  box-shadow: 0 0 18px rgba(0, 191, 255, .22) !important;
+}
+
+.sidebar-note {
+  background: rgba(255, 49, 88, .12) !important;
+  color: #FFD5DE !important;
+  border: 1px solid rgba(255, 49, 88, .3);
+}
+
+.right-box {
+  background: rgba(0, 191, 255, .12) !important;
+  color: var(--rc-white) !important;
+  border: 1px solid rgba(0, 191, 255, .25);
+}
+
+input, textarea, select {
+  background: #172631 !important;
+  color: white !important;
+  border: 1px solid #345365 !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #A9BDCC !important;
+}
+
+footer {
+  background: #101820 !important;
+  color: var(--rc-muted) !important;
+  border-top: 1px solid var(--rc-border);
+}
+
+.online, .person-status {
+  color: #54E6A5 !important;
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--rc-blue);
+  outline-offset: 3px;
+}
+</style>
 /* REAL CONNECTIONS - LIGHT BLUE, RED & BLACK */
 
 :root {
