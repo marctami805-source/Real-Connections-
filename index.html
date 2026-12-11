@@ -1,266 +1,719 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08090e">
-  <title>Real Connections</title>
-  <style>
-    :root {
-      --bg: #08090e;
-      --panel: #11131c;
-      --red: #ff315c;
-      --blue: #00dfff;
-      --white: #f7f8fc;
-      --muted: #a5a9b8;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090e">
+<title>Real Connections</title>
 
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--white);
-      font-family: Arial, Helvetica, sans-serif;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; cursor: pointer; }
+<style>
+:root {
+  --bg:#08090e;
+  --panel:#11131c;
+  --red:#ff315c;
+  --blue:#00dfff;
+  --white:#f7f8fc;
+  --muted:#a5a9b8;
+}
 
-    header {
-      min-height: 76px;
-      padding: 16px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      border-bottom: 1px solid #252735;
-      background: #090a10;
-    }
-    .brand {
-      font-size: 23px;
-      font-weight: 800;
-      letter-spacing: .3px;
-    }
-    .brand span { color: var(--red); }
-    .brand b { color: var(--blue); }
-    nav { display: flex; gap: 24px; color: #d5d7e0; }
-    nav a:hover { color: var(--blue); }
-    .header-actions { display: flex; gap: 10px; }
+* { box-sizing:border-box; }
 
-    .btn {
-      border: 1px solid var(--red);
-      border-radius: 24px;
-      padding: 11px 19px;
-      background: transparent;
-      color: white;
-      font-weight: 700;
-    }
-    .btn.primary {
-      background: linear-gradient(100deg, #ff315c, #d91c75);
-      border: 0;
-      box-shadow: 0 0 18px #ff315c55;
-    }
-    .btn:hover { transform: translateY(-1px); }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+}
 
-    .hero {
-      min-height: 410px;
-      padding: 65px 8%;
-      display: flex;
-      align-items: center;
-      background:
-        linear-gradient(90deg, rgba(5,7,14,.96), rgba(5,7,14,.66), rgba(5,7,14,.18)),
-        url("https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1800&q=85")
-        center 45% / cover;
-      border-bottom: 1px solid #292b38;
-    }
-    .hero-content { max-width: 610px; }
-    .eyebrow {
-      color: var(--blue);
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    h1 {
-      font-size: clamp(38px, 6vw, 65px);
-      line-height: 1.05;
-      margin: 17px 0;
-    }
-    h1 span { color: var(--red); }
-    .hero p {
-      color: #e0e2eb;
-      font-size: 17px;
-      line-height: 1.7;
-      max-width: 520px;
-    }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 25px; }
+a { color:inherit;text-decoration:none; }
+button { font:inherit;cursor:pointer; }
 
-    main { max-width: 1200px; margin: auto; padding: 38px 22px 65px; }
-    .section-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    h2 { font-size: 25px; margin: 0; }
-    .section-heading p { color: var(--muted); margin: 7px 0 0; }
+header {
+  min-height:76px;
+  padding:16px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  border-bottom:1px solid #252735;
+  background:#090a10;
+}
 
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-    .feature {
-      background: var(--panel);
-      border: 1px solid #292c3b;
-      border-radius: 16px;
-      padding: 22px 18px;
-      min-height: 145px;
-    }
-    .feature .symbol { font-size: 27px; }
-    .feature h3 { margin: 13px 0 7px; font-size: 17px; }
-    .feature p { color: var(--muted); line-height: 1.5; font-size: 14px; margin: 0; }
+.brand {
+  font-size:23px;
+  font-weight:800;
+}
 
-    .community {
-      margin-top: 42px;
-      padding: 27px;
-      border: 1px solid #292c3b;
-      border-radius: 18px;
-      background: linear-gradient(120deg, #15121c, #101923);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-    .community p { color: var(--muted); line-height: 1.6; margin-bottom: 0; }
+.brand span { color:var(--red); }
+.brand b { color:var(--blue); }
 
-    footer {
-      text-align: center;
-      padding: 25px 15px;
-      border-top: 1px solid #252735;
-      color: var(--muted);
-      font-size: 13px;
-    }
-    footer strong { color: var(--red); }
+nav { display:flex;gap:24px;color:#d5d7e0; }
 
-    @media (max-width: 800px) {
-      nav { display: none; }
-      .feature-grid { grid-template-columns: repeat(2, 1fr); }
-      .hero { min-height: 390px; padding: 50px 7%; }
-    }
-    @media (max-width: 480px) {
-      header { padding: 14px; }
-      .brand { font-size: 19px; }
-      .header-actions .btn { padding: 9px 12px; font-size: 12px; }
-      .feature-grid { grid-template-columns: 1fr; }
-      .community { align-items: flex-start; flex-direction: column; }
-    }
-  </style>
+nav a:hover { color:var(--blue); }
+
+.header-actions { display:flex;gap:10px; }
+
+.btn {
+  display:inline-block;
+  border:1px solid var(--red);
+  border-radius:24px;
+  padding:11px 19px;
+  background:transparent;
+  color:white;
+  font-weight:700;
+}
+
+.btn.primary {
+  background:linear-gradient(100deg,#ff315c,#d91c75);
+  border:0;
+  box-shadow:0 0 18px #ff315c55;
+}
+
+.btn:hover { transform:translateY(-1px); }
+
+.hero {
+  min-height:410px;
+  padding:65px 8%;
+  display:flex;
+  align-items:center;
+  background:
+    linear-gradient(90deg,rgba(5,7,14,.96),rgba(5,7,14,.66),rgba(5,7,14,.18)),
+    url("https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1800&q=85")
+    center 45% / cover;
+  border-bottom:1px solid #292b38;
+}
+
+.hero-content { max-width:610px; }
+
+.eyebrow {
+  color:var(--blue);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:12px;
+  font-weight:800;
+}
+
+h1 {
+  font-size:clamp(38px,6vw,65px);
+  line-height:1.05;
+  margin:17px 0;
+}
+
+h1 span { color:var(--red); }
+
+.hero p {
+  color:#e0e2eb;
+  font-size:17px;
+  line-height:1.7;
+  max-width:520px;
+}
+
+.hero-actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+
+main {
+  max-width:1200px;
+  margin:auto;
+  padding:38px 22px 65px;
+}
+
+.section-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+h2 { font-size:25px;margin:0; }
+
+.section-heading p {
+  color:var(--muted);
+  margin:7px 0 0;
+}
+
+.feature-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+
+.feature {
+  background:var(--panel);
+  border:1px solid #292c3b;
+  border-radius:16px;
+  padding:22px 18px;
+  min-height:145px;
+}
+
+.feature .symbol { font-size:27px; }
+
+.feature h3 { margin:13px 0 7px;font-size:17px; }
+
+.feature p {
+  color:var(--muted);
+  line-height:1.5;
+  font-size:14px;
+  margin:0;
+}
+
+.community {
+  margin-top:42px;
+  padding:27px;
+  border:1px solid #292c3b;
+  border-radius:18px;
+  background:linear-gradient(120deg,#15121c,#101923);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.community p {
+  color:var(--muted);
+  line-height:1.6;
+  margin-bottom:0;
+}
+
+#safety { margin-top:35px; }
+
+#safety p,#join > p {
+  color:var(--muted);
+  line-height:1.7;
+}
+
+/* MEMBER ACCOUNT AREA */
+
+#join {
+  margin-top:45px;
+  padding:28px;
+  border:1px solid #292c3b;
+  border-radius:18px;
+  background:linear-gradient(135deg,#15121c,#101923);
+}
+
+.account-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  margin-top:25px;
+}
+
+.account-card {
+  background:var(--panel);
+  border:1px solid #343747;
+  border-radius:15px;
+  padding:24px;
+}
+
+.account-card h3 {
+  margin-top:0;
+  font-size:21px;
+}
+
+.account-card label {
+  display:block;
+  color:#d9dbe5;
+  margin:15px 0 7px;
+  font-size:14px;
+}
+
+.account-card input {
+  width:100%;
+  padding:13px;
+  border-radius:9px;
+  border:1px solid #393d50;
+  background:#090b12;
+  color:white;
+  outline:none;
+}
+
+.account-card input:focus {
+  border-color:var(--blue);
+}
+
+.account-card .btn {
+  margin-top:18px;
+  width:100%;
+}
+
+.age-check {
+  display:flex !important;
+  align-items:flex-start;
+  gap:10px;
+  line-height:1.5;
+}
+
+.age-check input {
+  width:auto;
+  margin-top:4px;
+}
+
+#account-message {
+  margin-top:18px;
+  padding:13px;
+  border-radius:9px;
+  background:#090b12;
+  color:var(--blue);
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+#member-status {
+  padding:15px;
+  margin-top:15px;
+  background:#090b12;
+  border:1px solid #303447;
+  border-radius:10px;
+  color:var(--blue);
+}
+
+.hidden { display:none !important; }
+
+footer {
+  text-align:center;
+  padding:25px 15px;
+  border-top:1px solid #252735;
+  color:var(--muted);
+  font-size:13px;
+}
+
+footer strong { color:var(--red); }
+
+@media(max-width:800px) {
+  nav { display:none; }
+  .feature-grid { grid-template-columns:repeat(2,1fr); }
+  .hero { min-height:390px;padding:50px 7%; }
+}
+
+@media(max-width:600px) {
+  .account-grid { grid-template-columns:1fr; }
+}
+
+@media(max-width:480px) {
+  header { padding:14px; }
+  .brand { font-size:19px; }
+  .header-actions .btn { padding:9px 12px;font-size:12px; }
+  .feature-grid { grid-template-columns:1fr; }
+  .community { align-items:flex-start;flex-direction:column; }
+}
+</style>
 </head>
 
 <body>
-  <header>
-    <a class="brand" href="#">❤️ REAL <span>CONNECTIONS</span><b>.</b></a>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#discover">Discover</a>
-      <a href="#community">Community</a>
-      <a href="#safety">Safety</a>
-    </nav>
-    <div class="header-actions">
-      <a class="btn" href="#join">Log In</a>
-      <a class="btn primary" href="#join">Join Free</a>
+
+<header>
+  <a class="brand" href="#home">❤️ REAL <span>CONNECTIONS</span><b>.</b></a>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#discover">Discover</a>
+    <a href="#community">Community</a>
+    <a href="#safety">Safety</a>
+  </nav>
+
+  <div class="header-actions">
+    <a class="btn" href="#join">Log In</a>
+    <a class="btn primary" href="#join">Join Free</a>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">Meet • Connect • Belong</div>
+
+    <h1>Find Your <span>Connection.</span></h1>
+
+    <p>
+      Meet new people, share moments, discover friendships,
+      and bring real connections to life.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn primary" href="#join">❤️ Discover Members</a>
+      <a class="btn" href="#community">Explore Community</a>
     </div>
-  </header>
+  </div>
+</section>
 
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <div class="eyebrow">Meet • Connect • Belong</div>
-      <h1>Find Your <span>Connection.</span></h1>
-      <p>
-        Meet new people, share moments, discover friendships,
-        and bring real connections to life.
-      </p>
-      <div class="hero-actions">
-        <a class="btn primary" href="#join">❤️ Discover Members</a>
-        <a class="btn" href="#community">Explore Community</a>
-      </div>
+<main>
+
+<section id="discover">
+  <div class="section-heading">
+    <div>
+      <h2>More Than Just Dating</h2>
+      <p>A place to meet, communicate, and build genuine connections.</p>
     </div>
-  </section>
+  </div>
 
-  <main>
-    <section id="discover">
-      <div class="section-heading">
-        <div>
-          <h2>More Than Just Dating</h2>
-          <p>A place to meet, communicate, and build genuine connections.</p>
-        </div>
-      </div>
+  <div class="feature-grid">
 
-      <div class="feature-grid">
-        <article class="feature">
-          <div class="symbol">💞</div>
-          <h3>Discover Members</h3>
-          <p>Explore member profiles and find people you'd like to know.</p>
-        </article>
-        <article class="feature">
-          <div class="symbol">💬</div>
-          <h3>Private Messaging</h3>
-          <p>Have personal conversations with your connections.</p>
-        </article>
-        <article class="feature">
-          <div class="symbol">📹</div>
-          <h3>Voice & Video</h3>
-          <p>Connect face-to-face with private calls and community experiences.</p>
-        </article>
-        <article class="feature">
-          <div class="symbol">❤️</div>
-          <h3>Likes & Matches</h3>
-          <p>Show interest and discover when someone likes you back.</p>
-        </article>
-      </div>
-    </section>
+    <article class="feature">
+      <div class="symbol">💞</div>
+      <h3>Discover Members</h3>
+      <p>Explore member profiles and find people you'd like to know.</p>
+    </article>
 
-    <section class="community" id="community">
-      <div>
-        <h2>Our Community ❤️</h2>
-        <p>Share moments, meet people, and make meaningful connections.</p>
-      </div>
-      <a class="btn primary" href="#join">Join the Community</a>
-    </section>
+    <article class="feature">
+      <div class="symbol">💬</div>
+      <h3>Private Messaging</h3>
+      <p>Have personal conversations with your connections.</p>
+    </article>
 
-    <section id="safety" style="margin-top:35px">
-      <h2>Your Safety Matters</h2>
-      <p style="color:var(--muted);line-height:1.7">
-        Real Connections is being built for adults 18 and older.
-        Age verification, privacy controls, blocking, reporting,
-        and community moderation must be implemented before launch.
-      </p>
-    </section>
+    <article class="feature">
+      <div class="symbol">📹</div>
+      <h3>Voice & Video</h3>
+      <p>Connect face-to-face with private calls and community experiences.</p>
+    </article>
 
-    <section id="join" style="margin-top:35px">
-      <h2>Ready to Make a Connection?</h2>
-      <p style="color:var(--muted);line-height:1.7">
-        Create your place in the Real Connections community.
-        Account registration will be connected in our next build step.
-      </p>
-    </section>
-  </main>
+    <article class="feature">
+      <div class="symbol">❤️</div>
+      <h3>Likes & Matches</h3>
+      <p>Show interest and discover when someone likes you back.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="community" id="community">
+  <div>
+    <h2>Our Community ❤️</h2>
+    <p>Share moments, meet people, and make meaningful connections.</p>
+  </div>
+
+  <a class="btn primary" href="#join">Join the Community</a>
+</section>
+
+<section id="safety">
+  <h2>Your Safety Matters</h2>
+  <p>
+    Real Connections is intended for adults 18 and older.
+    Age eligibility checks, privacy controls, blocking,
+    reporting, and community moderation are important
+    parts of our launch requirements.
+  </p>
+</section>
+
+<!-- MEMBER REGISTRATION AND LOGIN -->
+
+<section id="join">
+
+  <h2>Welcome to Real Connections ❤️</h2>
+
+  <p>
+    Create your free account or sign in to your existing account.
+    Real Connections is for adults 18 and older.
+  </p>
+
+  <div class="account-grid">
+
+    <!-- REGISTRATION -->
+
+    <div class="account-card">
+      <h3>❤️ Create Your Account</h3>
+
+      <form id="signup-form">
+
+        <label for="signup-name">Display Name</label>
+        <input
+          id="signup-name"
+          type="text"
+          placeholder="Your display name"
+          maxlength="40"
+          required
+        >
+
+        <label for="signup-dob">Date of Birth</label>
+        <input
+          id="signup-dob"
+          type="date"
+          required
+        >
+
+        <label for="signup-email">Email Address</label>
+        <input
+          id="signup-email"
+          type="email"
+          placeholder="you@example.com"
+          required
+        >
+
+        <label for="signup-password">Password</label>
+        <input
+          id="signup-password"
+          type="password"
+          minlength="8"
+          placeholder="At least 8 characters"
+          required
+        >
+
+        <label class="age-check">
+          <input
+            id="age-confirm"
+            type="checkbox"
+            required
+          >
+          I confirm that I am 18 years of age or older.
+        </label>
+
+        <button class="btn primary" type="submit">
+          Create Free Account
+        </button>
+
+      </form>
+    </div>
+
+    <!-- LOGIN -->
+
+    <div class="account-card">
+      <h3>Welcome Back ❤️</h3>
+
+      <form id="login-form">
+
+        <label for="login-email">Email Address</label>
+        <input
+          id="login-email"
+          type="email"
+          placeholder="Your email address"
+          required
+        >
+
+        <label for="login-password">Password</label>
+        <input
+          id="login-password"
+          type="password"
+          placeholder="Your password"
+          required
+        >
+
+        <button class="btn primary" type="submit">
+          Log In
+        </button>
+
+      </form>
+
+      <div id="member-status" class="hidden"></div>
+
+      <button
+        id="logout-button"
+        class="btn hidden"
+        type="button"
+      >
+        Log Out
+      </button>
+    </div>
+
+  </div>
+
+  <div id="account-message" role="status" aria-live="polite">
+    Create an account or log in to get started.
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  Made with love from <strong>MARC.LAY</strong> ❤️
+  <p>© 2026 Real Connections. All rights reserved.</p>
+</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-  const SUPABASE_URL = "https://vzfufpvbydczqqhmeisf.supabase.co";
+const SUPABASE_URL =
+  "https://vzfufpvbydczqqhmeisf.supabase.co";
 
-  const SUPABASE_ANON_KEY = "sb_publishable_wXKZWPDeHLZIX_b9AAwaxw_o1em5BWb";
+const SUPABASE_ANON_KEY =
+  "sb_publishable_wXKZWPDeHLZIX_b9AAwaxw_o1em5BWb";
 
-  const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
-  );
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
 
-  console.log("Real Connections: Supabase connected!");
+const messageBox = document.getElementById("account-message");
+const memberStatus = document.getElementById("member-status");
+const logoutButton = document.getElementById("logout-button");
+
+function showMessage(message) {
+  messageBox.textContent = message;
+}
+
+function calculateAge(dateString) {
+  const birthDate = new Date(dateString + "T00:00:00");
+  const today = new Date();
+
+  if (Number.isNaN(birthDate.getTime()) || birthDate > today) {
+    return -1;
+  }
+
+  let age = today.getFullYear() - birthDate.getFullYear();
+
+  const monthDifference = today.getMonth() - birthDate.getMonth();
+
+  if (
+    monthDifference < 0 ||
+    (monthDifference === 0 &&
+     today.getDate() < birthDate.getDate())
+  ) {
+    age--;
+  }
+
+  return age;
+}
+
+// CREATE ACCOUNT
+
+document.getElementById("signup-form").addEventListener(
+  "submit",
+  async function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("signup-name").value.trim();
+    const dob = document.getElementById("signup-dob").value;
+    const email = document.getElementById("signup-email").value.trim();
+    const password = document.getElementById("signup-password").value;
+    const ageConfirmed = document.getElementById("age-confirm").checked;
+
+    if (!ageConfirmed || calculateAge(dob) < 18) {
+      showMessage("Registration is available only to people 18 or older.");
+      return;
+    }
+
+    if (password.length < 8) {
+      showMessage("Please use a password with at least 8 characters.");
+      return;
+    }
+
+    showMessage("Creating your Real Connections account...");
+
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        data: {
+          display_name: name
+        }
+      }
+    });
+
+    if (error) {
+      showMessage("Registration error: " + error.message);
+      return;
+    }
+
+    if (data.session) {
+      showMessage("Your account was created successfully! Welcome to Real Connections ❤️");
+    } else {
+      showMessage(
+        "Registration started! Please check your email for a confirmation link before logging in."
+      );
+    }
+
+    document.getElementById("signup-form").reset();
+  }
+);
+
+// MEMBER LOGIN
+
+document.getElementById("login-form").addEventListener(
+  "submit",
+  async function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("login-email").value.trim();
+    const password = document.getElementById("login-password").value;
+
+    showMessage("Signing you in...");
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) {
+      showMessage("Login error: " + error.message);
+      return;
+    }
+
+    showMessage("Welcome back to Real Connections! ❤️");
+    updateMemberStatus(data.user);
+    document.getElementById("login-form").reset();
+  }
+);
+
+// LOGOUT
+
+logoutButton.addEventListener("click", async function() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    showMessage("Logout error: " + error.message);
+    return;
+  }
+
+  memberStatus.classList.add("hidden");
+  logoutButton.classList.add("hidden");
+
+  showMessage("You have successfully logged out.");
+});
+
+// DISPLAY CURRENT MEMBER
+
+function updateMemberStatus(user) {
+  if (!user) {
+    memberStatus.classList.add("hidden");
+    logoutButton.classList.add("hidden");
+    return;
+  }
+
+  const displayName =
+    user.user_metadata?.display_name || "Real Connections Member";
+
+  memberStatus.textContent =
+    "Signed in as " + displayName + " (" + user.email + ")";
+
+  memberStatus.classList.remove("hidden");
+  logoutButton.classList.remove("hidden");
+}
+
+// CHECK EXISTING SESSION
+
+async function initializeAccount() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) {
+    showMessage("Unable to check your session: " + error.message);
+    return;
+  }
+
+  if (data.session) {
+    updateMemberStatus(data.session.user);
+    showMessage("Welcome back to Real Connections! ❤️");
+  }
+}
+
+// WATCH LOGIN AND LOGOUT CHANGES
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_IN" && session) {
+    updateMemberStatus(session.user);
+  }
+
+  if (event === "SIGNED_OUT") {
+    updateMemberStatus(null);
+  }
+});
+
+initializeAccount();
+
+console.log("Real Connections Supabase initialized!");
 </script>
+
 </body>
 </html>
-  
