@@ -247,10 +247,20 @@
       </p>
     </section>
   </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <footer>
-    ❤️ REAL CONNECTIONS — Adults 18+ only<br><br>
-    Made with love from <strong>MARC.LAY</strong>
-  </footer>
+<script>
+  const SUPABASE_URL = "https://vzfufpvbydczqqhmeisf.supabase.co";
+
+  const SUPABASE_ANON_KEY = "sb_publishable_wXKZWPDeHLZIX_b9AAwaxw_o1em5BWb";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+
+  console.log("Real Connections: Supabase connected!");
+</script>
 </body>
 </html>
+  
