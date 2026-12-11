@@ -1,487 +1,256 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Real Connections</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090e">
+  <title>Real Connections</title>
+  <style>
+    :root {
+      --bg: #08090e;
+      --panel: #11131c;
+      --red: #ff315c;
+      --blue: #00dfff;
+      --white: #f7f8fc;
+      --muted: #a5a9b8;
+    }
 
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
 
-:root {
-  --blue: #00dfff;
-  --pink: #ff398b;
-  --red: #ff315c;
-  --white: #f5fcff;
-  --panel: rgba(9, 42, 65, .94);
-}
+    header {
+      min-height: 76px;
+      padding: 16px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid #252735;
+      background: #090a10;
+    }
+    .brand {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: .3px;
+    }
+    .brand span { color: var(--red); }
+    .brand b { color: var(--blue); }
+    nav { display: flex; gap: 24px; color: #d5d7e0; }
+    nav a:hover { color: var(--blue); }
+    .header-actions { display: flex; gap: 10px; }
 
-body {
-  font-family: Arial, sans-serif;
-  color: var(--white);
-  background:
-    linear-gradient(135deg, rgba(2,15,35,.88), rgba(0,77,112,.7)),
-    url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1800&q=85")
-    center/cover fixed;
-  min-height: 100vh;
-}
+    .btn {
+      border: 1px solid var(--red);
+      border-radius: 24px;
+      padding: 11px 19px;
+      background: transparent;
+      color: white;
+      font-weight: 700;
+    }
+    .btn.primary {
+      background: linear-gradient(100deg, #ff315c, #d91c75);
+      border: 0;
+      box-shadow: 0 0 18px #ff315c55;
+    }
+    .btn:hover { transform: translateY(-1px); }
 
-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(3, 20, 38, .96);
-  border-bottom: 1px solid var(--blue);
-  padding: 15px 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
-}
+    .hero {
+      min-height: 410px;
+      padding: 65px 8%;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(5,7,14,.96), rgba(5,7,14,.66), rgba(5,7,14,.18)),
+        url("https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1800&q=85")
+        center 45% / cover;
+      border-bottom: 1px solid #292b38;
+    }
+    .hero-content { max-width: 610px; }
+    .eyebrow {
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    h1 {
+      font-size: clamp(38px, 6vw, 65px);
+      line-height: 1.05;
+      margin: 17px 0;
+    }
+    h1 span { color: var(--red); }
+    .hero p {
+      color: #e0e2eb;
+      font-size: 17px;
+      line-height: 1.7;
+      max-width: 520px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 25px; }
 
-.logo {
-  font-size: 27px;
-  font-weight: 900;
-  color: var(--blue);
-  text-shadow: 0 0 14px var(--blue);
-}
+    main { max-width: 1200px; margin: auto; padding: 38px 22px 65px; }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    h2 { font-size: 25px; margin: 0; }
+    .section-heading p { color: var(--muted); margin: 7px 0 0; }
 
-.logo span {
-  color: var(--pink);
-}
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .feature {
+      background: var(--panel);
+      border: 1px solid #292c3b;
+      border-radius: 16px;
+      padding: 22px 18px;
+      min-height: 145px;
+    }
+    .feature .symbol { font-size: 27px; }
+    .feature h3 { margin: 13px 0 7px; font-size: 17px; }
+    .feature p { color: var(--muted); line-height: 1.5; font-size: 14px; margin: 0; }
 
-nav {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
+    .community {
+      margin-top: 42px;
+      padding: 27px;
+      border: 1px solid #292c3b;
+      border-radius: 18px;
+      background: linear-gradient(120deg, #15121c, #101923);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .community p { color: var(--muted); line-height: 1.6; margin-bottom: 0; }
 
-nav a {
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-}
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      border-top: 1px solid #252735;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer strong { color: var(--red); }
 
-nav a:hover {
-  color: var(--blue);
-}
-
-button {
-  cursor: pointer;
-  border: none;
-  border-radius: 25px;
-  padding: 11px 19px;
-  font-weight: bold;
-  color: white;
-  background: linear-gradient(90deg, #008cff, #00dfff);
-  box-shadow: 0 0 13px #00bfff88;
-}
-
-button:hover {
-  background: linear-gradient(90deg, #ff315c, #ff398b);
-}
-
-.container {
-  width: min(1250px, 94%);
-  margin: 25px auto;
-}
-
-.hero {
-  min-height: 280px;
-  padding: 45px 30px;
-  border-radius: 22px;
-  background:
-    linear-gradient(90deg, rgba(0,18,38,.92), rgba(0,40,65,.3)),
-    url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1400&q=85")
-    center/cover;
-  border: 1px solid var(--blue);
-  box-shadow: 0 0 24px #00bfff55;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 16px;
-}
-
-.hero h1 {
-  font-size: clamp(30px, 5vw, 48px);
-  color: white;
-  text-shadow: 0 0 15px var(--blue);
-}
-
-.hero h1 span {
-  color: var(--pink);
-}
-
-.hero p {
-  max-width: 550px;
-  line-height: 1.6;
-}
-
-.layout {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr) 250px;
-  gap: 18px;
-  margin-top: 22px;
-}
-
-.panel {
-  background: var(--panel);
-  border: 1px solid #087da7;
-  border-radius: 16px;
-  padding: 19px;
-  box-shadow: 0 0 15px #001c3666;
-}
-
-.panel h2 {
-  color: var(--blue);
-  font-size: 20px;
-  margin-bottom: 15px;
-  text-shadow: 0 0 9px #00bfff77;
-}
-
-.menu a {
-  display: block;
-  color: white;
-  text-decoration: none;
-  padding: 12px 5px;
-  border-bottom: 1px solid #ffffff18;
-}
-
-.menu a:hover {
-  color: var(--pink);
-}
-
-.heart {
-  color: var(--pink);
-  text-shadow: 0 0 12px var(--pink);
-}
-
-.section-title {
-  margin: 25px 0 14px;
-  color: var(--blue);
-  font-size: 23px;
-}
-
-.members {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 13px;
-}
-
-.member {
-  background: #0b2940;
-  border: 1px solid #087da7;
-  border-radius: 15px;
-  overflow: hidden;
-  text-align: center;
-}
-
-.member img {
-  width: 100%;
-  height: 175px;
-  object-fit: cover;
-}
-
-.member h3 {
-  padding: 10px 5px 4px;
-}
-
-.member p {
-  color: #9bd7e9;
-  font-size: 13px;
-  padding-bottom: 10px;
-}
-
-.member button {
-  margin-bottom: 12px;
-}
-
-.post {
-  margin-top: 15px;
-  background: #0b2940;
-  padding: 17px;
-  border-radius: 15px;
-  border: 1px solid #087da7;
-}
-
-.post img {
-  width: 100%;
-  max-height: 270px;
-  object-fit: cover;
-  border-radius: 12px;
-  margin-top: 12px;
-}
-
-.post p {
-  line-height: 1.5;
-  margin-top: 8px;
-}
-
-.online {
-  color: #39ffb6;
-}
-
-.chat-preview {
-  padding: 12px 0;
-  border-bottom: 1px solid #ffffff20;
-  line-height: 1.5;
-}
-
-footer {
-  margin-top: 35px;
-  padding: 25px;
-  text-align: center;
-  background: #041727;
-  border-top: 1px solid var(--pink);
-  color: #c8e8f4;
-}
-
-footer span {
-  color: var(--pink);
-}
-
-.notice {
-  background: #071e32;
-  border: 1px solid var(--pink);
-  padding: 13px;
-  border-radius: 12px;
-  margin-top: 20px;
-  text-align: center;
-}
-
-@media(max-width: 900px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-  .members {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media(max-width: 500px) {
-  nav {
-    gap: 12px;
-  }
-  .members {
-    grid-template-columns: 1fr 1fr;
-  }
-  .member img {
-    height: 135px;
-  }
-}
-</style>
+    @media (max-width: 800px) {
+      nav { display: none; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { min-height: 390px; padding: 50px 7%; }
+    }
+    @media (max-width: 480px) {
+      header { padding: 14px; }
+      .brand { font-size: 19px; }
+      .header-actions .btn { padding: 9px 12px; font-size: 12px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .community { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
 </head>
 
 <body>
+  <header>
+    <a class="brand" href="#">❤️ REAL <span>CONNECTIONS</span><b>.</b></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#discover">Discover</a>
+      <a href="#community">Community</a>
+      <a href="#safety">Safety</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn" href="#join">Log In</a>
+      <a class="btn primary" href="#join">Join Free</a>
+    </div>
+  </header>
 
-<header>
-  <div class="logo">💗 REAL <span>CONNECTIONS</span></div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#members">Discover</a>
-    <a href="#community">Community</a>
-    <a href="#messages">Messages</a>
-  </nav>
-  <button onclick="alert('Account services will be connected later.')">
-    HML
-  </button>
-</header>
-
-<div class="container" id="home">
-
-  <section class="hero">
-    <h1>Find Your <span>Connection.</span></h1>
-    <p>
-      Meet people, share moments, discover new friendships,
-      and bring real connections to life.
-    </p>
-    <div>
-      <button onclick="document.querySelector('#members').scrollIntoView({behavior:'smooth'})">
-        Discover Members ❤️
-      </button>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="eyebrow">Meet • Connect • Belong</div>
+      <h1>Find Your <span>Connection.</span></h1>
+      <p>
+        Meet new people, share moments, discover friendships,
+        and bring real connections to life.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#join">❤️ Discover Members</a>
+        <a class="btn" href="#community">Explore Community</a>
+      </div>
     </div>
   </section>
 
-  <div class="notice">
-    ❤️ Real Connections is intended for adults 18 and older.
-    Access requires a properly implemented age-verification process.
-  </div>
-
-  <div class="layout">
-
-    <aside class="panel menu">
-      <h2>💙 My Community</h2>
-      <a href="#home">🏠 Home</a>
-      <a href="#members">💗 Discover People</a>
-      <a href="#community">📸 Photo Feed</a>
-      <a href="#messages">💬 Messages</a>
-      <a href="#community">🎥 Videos</a>
-      <a href="#community">🌊 Community</a>
-      <a href="#messages">🔔 Notifications</a>
-      <a href="#home">⚙️ Settings</a>
-    </aside>
-
-    <main>
-
-      <section id="members">
-        <h2 class="section-title">💗 Discover Connections</h2>
-
-        <div class="members">
-
-          <article class="member">
-            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500" alt="Sample profile">
-            <h3>Member One</h3>
-            <p>Sample profile</p>
-            <button>♡ Like</button>
-          </article>
-
-          <article class="member">
-            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500" alt="Sample profile">
-            <h3>Member Two</h3>
-            <p>Sample profile</p>
-            <button>♡ Like</button>
-          </article>
-
-          <article class="member">
-            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500" alt="Sample profile">
-            <h3>Member Three</h3>
-            <p>Sample profile</p>
-            <button>♡ Like</button>
-          </article>
-
+  <main>
+    <section id="discover">
+      <div class="section-heading">
+        <div>
+          <h2>More Than Just Dating</h2>
+          <p>A place to meet, communicate, and build genuine connections.</p>
         </div>
-      </section>
+      </div>
 
-      <section id="community">
-        <h2 class="section-title">🌊 Community Feed</h2>
-
-        <article class="post">
-          <strong>💙 Ocean Moments</strong>
-          <p>Welcome to the Real Connections community!</p>
-          <img src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?w=900" alt="Ocean sunset">
-          <p><span class="heart">♥</span> Community sample post</p>
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="symbol">💞</div>
+          <h3>Discover Members</h3>
+          <p>Explore member profiles and find people you'd like to know.</p>
         </article>
-
-        <article class="post">
-          <strong>💗 Share Your World</strong>
-          <p>A place to share good moments and meet new people.</p>
-          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900" alt="Beautiful coastal landscape">
+        <article class="feature">
+          <div class="symbol">💬</div>
+          <h3>Private Messaging</h3>
+          <p>Have personal conversations with your connections.</p>
         </article>
-      </section>
+        <article class="feature">
+          <div class="symbol">📹</div>
+          <h3>Voice & Video</h3>
+          <p>Connect face-to-face with private calls and community experiences.</p>
+        </article>
+        <article class="feature">
+          <div class="symbol">❤️</div>
+          <h3>Likes & Matches</h3>
+          <p>Show interest and discover when someone likes you back.</p>
+        </article>
+      </div>
+    </section>
 
-    </main>
+    <section class="community" id="community">
+      <div>
+        <h2>Our Community ❤️</h2>
+        <p>Share moments, meet people, and make meaningful connections.</p>
+      </div>
+      <a class="btn primary" href="#join">Join the Community</a>
+    </section>
 
-    <aside>
+    <section id="safety" style="margin-top:35px">
+      <h2>Your Safety Matters</h2>
+      <p style="color:var(--muted);line-height:1.7">
+        Real Connections is being built for adults 18 and older.
+        Age verification, privacy controls, blocking, reporting,
+        and community moderation must be implemented before launch.
+      </p>
+    </section>
 
-      <section class="panel">
-        <h2>🟢 Online Preview</h2>
-        <div class="chat-preview">
-          <span class="online">●</span> Sample Member One
-        </div>
-        <div class="chat-preview">
-          <span class="online">●</span> Sample Member Two
-        </div>
-        <div class="chat-preview">
-          <span class="online">●</span> Sample Member Three
-        </div>
-      </section>
+    <section id="join" style="margin-top:35px">
+      <h2>Ready to Make a Connection?</h2>
+      <p style="color:var(--muted);line-height:1.7">
+        Create your place in the Real Connections community.
+        Account registration will be connected in our next build step.
+      </p>
+    </section>
+  </main>
 
-      <section class="panel" id="messages" style="margin-top:18px">
-        <h2>💬 Messages</h2>
-        <p>Private conversations will appear here when messaging is connected.</p>
-        <br>
-        <button onclick="alert('Messaging is a preview. Backend connection is still needed.')">
-          Open Messages
-        </button>
-      </section>
-
-      <section class="panel" style="margin-top:18px">
-        <h2>❤️ Our Community</h2>
-        <p>Real people. Real conversations. Real connections.</p>
-      </section>
-
-    </aside>
-
-  </div>
-</div>
-
-<footer>
-  <p>💗 REAL CONNECTIONS</p>
-  <p>Made with love from <span>MARC.LAY</span></p>
-  <p>Adults 18+ only · Community safety matters.</p>
-</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  const SUPABASE_URL = "https://vzfufpvbydczqqhmeisf.supabase.co";
-  ommit 106deba
-REALCONNECTIONS-source
-REALCONNECTIONS-source
-authored
-2 minutes ago
-·
-·
-Verified
-Update index.html
-main
-1 parent 
-6fcfa49
- commit 
-106deba
-1 file changed
-
-+12
--1
-Lines changed: 12 additions & 1 deletion
-File tree
-Filter files…
-index.html
-Search within code
- 
-‎index.html‎
-+12
--1
-Lines changed: 12 additions & 1 deletion
-Original file line number	Diff line number	Diff line change
-@@ -394,27 +394,38 @@
-      <section class="panel" id="messages" style="margin-top:18px">
-        <h2>💬 Messages</h2>
-        <p>Private conversations will appear here when messaging is connected.</p>
-        <br>
-        <button onclick="alert('Messaging is a preview. Backend connection is still needed.')">
-          Open Messages
-        </button>
-      </section>
-
-      <section class="panel" style="margin-top:18px">
-        <h2>❤️ Our Community</h2>
-        <p>Real people. Real conversations. Real connections.</p>
-      </section>
-
-    </aside>
-
-  </div>
-</div>
-
-<footer>
-  <p>💗 REAL CONNECTIONS</p>
-  <p>Made with love from <span>MARC.LAY</span></p>
-  <p>Adults 18+ only · Community safety matters.</p>
-</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  const SUPABASE_URL = "https://vzfufpvbydczqqhmeisf.supabase.co";
-  const SUPABASE_KEY ="sb_publishable_wxkzwpdehlzix_b9aawaxw_01em5";
-  const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-  console.log("Supabase client initialized");
-</script>
+  <footer>
+    ❤️ REAL CONNECTIONS — Adults 18+ only<br><br>
+    Made with love from <strong>MARC.LAY</strong>
+  </footer>
 </body>
 </html>
-
