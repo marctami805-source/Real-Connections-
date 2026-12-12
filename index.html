@@ -711,7 +711,247 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
 });
 
 initializeAccount();
+// REAL CONNECTIONS MEMBER DASHBOARD
 
+(function () {
+  const dashboard = document.createElement("section");
+  dashboard.id = "real-connections-dashboard";
+  dashboard.hidden = true;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #real-connections-dashboard {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 22px;
+      color: white;
+      background: #11131c;
+      border: 1px solid #292d3b;
+      border-radius: 18px;
+    }
+    #real-connections-dashboard nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0;
+    }
+    #real-connections-dashboard button {
+      padding: 11px 16px;
+      color: white;
+      background: #202433;
+      border: 1px solid #ff315c;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    #real-connections-dashboard button:hover {
+      background: #ff315c;
+    }
+    #rc-dashboard-content {
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+    #rc-dashboard-content input,
+    #rc-dashboard-content textarea {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 500px;
+      margin: 10px 0;
+      padding: 12px;
+      color: white;
+      background: #08090e;
+      border: 1px solid #454b60;
+      border-radius: 8px;
+    }
+    .rc-member-card {
+      margin: 12px 0;
+      padding: 14px;
+      background: #202433;
+      border-radius: 10px;
+    }
+  `;
+  document.head.appendChild(style);
+
+  const heading = document.createElement("h2");
+  heading.textContent = "Welcome to Real Connections";
+
+  const nav = document.createElement("nav");
+  const content = document.createElement("div");
+  content.id = "rc-dashboard-content";
+
+  dashboard.append(heading, nav, content);
+  document.body.appendChild(dashboard);
+
+  const pages = [
+    ["discover", "❤️ Discover"],
+    ["profile", "👤 My Profile"],
+    ["likes", "💗 Likes"],
+    ["matches", "💕 Matches"],
+    ["messages", "💬 Messages"],
+    ["community", "🌎 Community"],
+    ["safety", "🛡️ Safety"]
+  ];
+
+  function showMessage(message) {
+    content.replaceChildren();
+    const paragraph = document.createElement("p");
+    paragraph.textContent = message;
+    content.appendChild(paragraph);
+  }
+
+  async function showDiscover(user) {
+    showMessage("Loading members...");
+    const { data, error } = await supabaseClient
+      .from("profiles")
+      .select("id, display_name, bio, avatar_url")
+      .neq("id", user.id)
+      .limit(30);
+
+    if (error) {
+      showMessage("Could not load members: " + error.message);
+      return;
+    }
+
+    content.replaceChildren();
+    const title = document.createElement("h3");
+    title.textContent = "Discover Members";
+    content.appendChild(title);
+
+    if (!data || data.length === 0) {
+      showMessage("No other member profiles are available yet.");
+      return;
+    }
+
+    data.forEach(member => {
+      const card = document.createElement("div");
+      card.className = "rc-member-card";
+
+      const name = document.createElement("h3");
+      name.textContent = member.display_name || "Real Connections Member";
+
+      const bio = document.createElement("p");
+      bio.textContent = member.bio || "No bio added yet.";
+
+      card.append(name, bio);
+      content.appendChild(card);
+    });
+  }
+
+  async function showProfile(user) {
+    showMessage("Loading your profile...");
+
+    const { data, error } = await supabaseClient
+      .from("profiles")
+      .select("display_name, bio, avatar_url")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (error) {
+      showMessage("Could not load your profile: " + error.message);
+      return;
+    }
+
+    content.replaceChildren();
+
+    const title = document.createElement("h3");
+    title.textContent = "Edit My Profile";
+
+    const name = document.createElement("input");
+    name.placeholder = "Your display name";
+    name.value = data?.display_name || "";
+
+    const bio = document.createElement("textarea");
+    bio.placeholder = "Tell members about yourself";
+    bio.value = data?.bio || "";
+
+    const avatar = document.createElement("input");
+    avatar.placeholder = "Profile photo URL (optional)";
+    avatar.value = data?.avatar_url || "";
+
+    const save = document.createElement("button");
+    save.textContent = "Save Profile";
+
+    save.addEventListener("click", async () => {
+      if (!name.value.trim()) {
+        alert("Please enter your display name.");
+        return;
+      }
+
+      save.disabled = true;
+      save.textContent = "Saving...";
+
+      const { error: saveError } = await supabaseClient
+        .from("profiles")
+        .upsert({
+          id: user.id,
+          display_name: name.value.trim(),
+          bio: bio.value.trim(),
+          avatar_url: avatar.value.trim() || null
+        });
+
+      save.disabled = false;
+      save.textContent = "Save Profile";
+
+      if (saveError) {
+        alert("Profile could not be saved: " + saveError.message);
+      } else {
+        alert("Your profile has been saved!");
+      }
+    });
+
+    content.append(title, name, bio, avatar, save);
+  }
+
+  async function openPage(page, user) {
+    if (page === "discover") return showDiscover(user);
+    if (page === "profile") return showProfile(user);
+
+    const messages = {
+      likes: "Your Likes section is ready for its database connection.",
+      matches: "Your Matches section is ready for its database connection.",
+      messages: "Your private Messages section is ready for its database connection.",
+      community: "Your Community section is ready for its database connection.",
+      safety: "Your Safety section is ready for its database connection."
+    };
+
+    showMessage(messages[page] || "Choose a dashboard section.");
+  }
+
+  pages.forEach(([page, label]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+
+    button.addEventListener("click", async () => {
+      const { data } = await supabaseClient.auth.getSession();
+      if (!data.session) {
+        dashboard.hidden = true;
+        return;
+      }
+      await openPage(page, data.session.user);
+    });
+
+    nav.appendChild(button);
+  });
+
+  async function refreshDashboard() {
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error || !data.session) {
+      dashboard.hidden = true;
+      return;
+    }
+
+    dashboard.hidden = false;
+    await showDiscover(data.session.user);
+  }
+
+  supabaseClient.auth.onAuthStateChange(() => {
+    setTimeout(refreshDashboard, 0);
+  });
+
+  refreshDashboard();
+})();
 console.log("Real Connections Supabase initialized!");
 </script>
 
